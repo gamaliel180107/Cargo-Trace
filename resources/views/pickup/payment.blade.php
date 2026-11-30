@@ -221,7 +221,7 @@
                     @if ($shipment->is_international)
                         <div class="border border-slate-200 rounded-lg p-3 space-y-2.5 bg-slate-50/70">
                             <div class="flex justify-between items-center text-slate-600">
-                                <span>Maskapai Pelayaran:</span>
+                                <span>Ekspedisi Pelayaran:</span>
                                 <span class="font-bold text-slate-800">{{ $shipment->carrier->name ?? 'A.P. Moller - Maersk' }}</span>
                             </div>
                             <div class="flex justify-between items-start text-slate-600">

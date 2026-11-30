@@ -350,7 +350,7 @@
                         <form action="{{ route('pickup.assignVessel', $shipment->id) }}" method="POST" class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
                             @csrf
                             <div>
-                                <label class="block text-slate-300 font-bold mb-1">Maskapai Angkut (Carrier):</label>
+                                <label class="block text-slate-300 font-bold mb-1">Ekspedisi Pelayaran (Carrier):</label>
                                 <select name="carrier_id" required class="w-full bg-slate-900 border border-slate-700 text-white rounded p-2 text-xs">
                                     @foreach ($carriers as $c)
                                         <option value="{{ $c->id }}" {{ $shipment->carrier_id == $c->id ? 'selected' : '' }}>{{ $c->name }} ({{ $c->code }})</option>

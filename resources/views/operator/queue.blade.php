@@ -391,7 +391,7 @@
             <!-- Carrier Selection -->
             <div>
                 <label class="block text-slate-700 font-bold mb-1.5">
-                    1. Pilih Maskapai Pengangkut (Carrier) <span class="text-rose-500">*</span>
+                    1. Pilih Ekspedisi / Perusahaan Pelayaran <span class="text-rose-500">*</span>
                 </label>
                 <select name="carrier_id" required class="w-full p-2.5 rounded-lg border border-slate-300 text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
                     @foreach ($carriers as $carrier)
