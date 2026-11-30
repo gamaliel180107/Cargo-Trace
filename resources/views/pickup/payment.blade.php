@@ -219,17 +219,28 @@
                     </p>
 
                     @if ($shipment->is_international)
-                        <div class="border border-slate-200 rounded-lg p-3 space-y-2 bg-slate-50/50">
+                        <div class="border border-slate-200 rounded-lg p-3 space-y-2.5 bg-slate-50/70">
                             <div class="flex justify-between items-center text-slate-600">
                                 <span>Maskapai Pelayaran:</span>
                                 <span class="font-bold text-slate-800">{{ $shipment->carrier->name ?? 'A.P. Moller - Maersk' }}</span>
                             </div>
-                            <div class="flex justify-between items-center text-slate-600">
-                                <span>Rute Pelayaran:</span>
-                                <span class="font-bold text-slate-800">{{ $shipment->originLocation->city }} &rarr; {{ $shipment->destinationLocation->city }}</span>
+                            <div class="flex justify-between items-start text-slate-600">
+                                <span>Pelabuhan Keberangkatan:</span>
+                                <span class="font-bold text-slate-800 text-right">{{ $shipment->closest_port_name ?? ($shipment->originLocation->name ?? 'Pelabuhan Asal') }}</span>
+                            </div>
+                            <div class="flex justify-between items-start text-slate-600">
+                                <span>Pelabuhan / Kota Tujuan:</span>
+                                <span class="font-bold text-slate-800 text-right">{{ $shipment->destinationLocation->name }} ({{ $shipment->destinationLocation->city }}, {{ $shipment->destinationLocation->country }})</span>
+                            </div>
+                            <div class="flex justify-between items-center text-slate-600 pt-1 border-t border-slate-200/80">
+                                <span>Berat Muatan Kargo:</span>
+                                <span class="font-bold text-slate-800">{{ number_format($shipment->weight_kg, 1) }} kg</span>
                             </div>
                             <div class="pt-2 border-t border-slate-200 flex justify-between items-center font-bold">
-                                <span class="text-slate-800">Total Ongkir Luar Negeri:</span>
+                                <div>
+                                    <span class="text-slate-800 block">Total Ongkir Maritim Fase 2:</span>
+                                    <span class="text-[10px] text-slate-400 font-normal">Disesuaikan rute & jarak pelabuhan tujuan</span>
+                                </div>
                                 <span class="text-base font-black text-indigo-700">Rp {{ number_format($shipment->phase2_cost, 0, ',', '.') }}</span>
                             </div>
                         </div>

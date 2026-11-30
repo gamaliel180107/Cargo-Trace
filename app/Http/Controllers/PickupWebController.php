@@ -87,7 +87,6 @@ class PickupWebController extends Controller
         $distanceKm = !empty($validated['distance_km']) ? (float) $validated['distance_km'] : 12.0;
         $phase1Cost = round($distanceKm * $ratePerKm, 2);
         $isInternational = (bool) $validated['is_international'];
-        $phase2Cost = $isInternational ? 2500000.00 : 0.00;
 
         // Determine origin & destination locations
         $originLocation = Location::where('city', 'like', "%{$validated['sender_city']}%")->first()
@@ -117,6 +116,11 @@ class PickupWebController extends Controller
         } else {
             $closestPortName = 'Port of Tanjung Priok (Jakarta, IDTPP)';
         }
+
+        // Calculate dynamic Phase 2 maritime shipping cost based on origin port, destination port & weight
+        $phase2Cost = $isInternational
+            ? self::calculateMaritimePhase2Cost($closestPortName, $destLocation, (float) $validated['weight_kg'])
+            : 0.00;
 
         $prefix = config('cargotrace.shipment_prefix', 'CT-SEAEU-');
         $shipmentNumber = $prefix . date('Y') . '-' . strtoupper(Str::random(5));
@@ -365,9 +369,19 @@ class PickupWebController extends Controller
             $portName = $shipment->closest_port_name ?? ($shipment->originLocation->name ?? 'Pelabuhan Transit');
 
             if ($shipment->is_international) {
+                // Pastikan phase2_cost dihitung dinamis jika belum ada atau bernilai flat 0
+                if (empty($shipment->phase2_cost) || $shipment->phase2_cost <= 0) {
+                    $shipment->phase2_cost = self::calculateMaritimePhase2Cost(
+                        $shipment->closest_port_name,
+                        $shipment->destinationLocation,
+                        (float) $shipment->weight_kg
+                    );
+                }
+
                 $shipment->update([
                     'pickup_status' => Shipment::PICKUP_WAITING_PHASE2_PAYMENT,
                     'current_status' => Shipment::STATUS_PICKED_UP,
+                    'phase2_cost' => $shipment->phase2_cost,
                 ]);
 
                 $shipment->trackingEvents()->create([
@@ -658,5 +672,72 @@ class PickupWebController extends Controller
             'endDate',
             'phaseFilter'
         ));
+    }
+
+    /**
+     * Hitung tarif maritim internasional Fase 2 secara dinamis
+     * Berdasarkan pelabuhan keberangkatan, lokasi tujuan, dan berat kargo.
+     */
+    public static function calculateMaritimePhase2Cost(?string $originPortName, ?Location $destLocation, float $weightKg = 10.0): float
+    {
+        if (!$destLocation) {
+            return 2500000.00;
+        }
+
+        // Koordinat pelabuhan asal Indonesia
+        $originCoordinates = [
+            'Port of Tanjung Priok (Jakarta, IDTPP)' => ['lat' => -6.1033, 'lng' => 106.8827, 'name' => 'Tanjung Priok, Jakarta'],
+            'Port of Tanjung Perak (Surabaya, IDSUB)' => ['lat' => -7.1995, 'lng' => 112.7303, 'name' => 'Tanjung Perak, Surabaya'],
+            'Port of Belawan (Medan, IDBLW)' => ['lat' => 3.7842, 'lng' => 98.6833, 'name' => 'Belawan, Medan'],
+            'Port of Tanjung Emas (Semarang, IDSRG)' => ['lat' => -6.9536, 'lng' => 110.4208, 'name' => 'Tanjung Emas, Semarang'],
+            'Port of Makassar (Makassar, IDMAK)' => ['lat' => -5.1213, 'lng' => 119.4116, 'name' => 'Makassar'],
+            'Port of Batu Ampar (Batam, IDBTM)' => ['lat' => 1.1578, 'lng' => 103.9961, 'name' => 'Batu Ampar, Batam'],
+            'Port of Singapore (Pasir Panjang Terminal, SGSIN)' => ['lat' => 1.2842, 'lng' => 103.8010, 'name' => 'Singapore'],
+        ];
+
+        $originCoord = null;
+        if ($originPortName && isset($originCoordinates[$originPortName])) {
+            $originCoord = $originCoordinates[$originPortName];
+        } else {
+            // Default jika tidak cocok string: cari kata kunci atau default ke Tanjung Priok
+            foreach ($originCoordinates as $name => $coord) {
+                if ($originPortName && str_contains($originPortName, $coord['name'])) {
+                    $originCoord = $coord;
+                    break;
+                }
+            }
+            if (!$originCoord) {
+                $originCoord = $originCoordinates['Port of Tanjung Priok (Jakarta, IDTPP)'];
+            }
+        }
+
+        $destLat = (float) $destLocation->latitude;
+        $destLng = (float) $destLocation->longitude;
+
+        // Hitung jarak Haversine maritim
+        $earthRadiusKm = 6371;
+        $dLat = deg2rad($destLat - $originCoord['lat']);
+        $dLng = deg2rad($destLng - $originCoord['lng']);
+        $a = sin($dLat / 2) * sin($dLat / 2) +
+             cos(deg2rad($originCoord['lat'])) * cos(deg2rad($destLat)) *
+             sin($dLng / 2) * sin($dLng / 2);
+        $c = 2 * atan2(sqrt($a), sqrt(1 - $a));
+        $distanceKm = $earthRadiusKm * $c;
+
+        // Formula tarif logistik maritim internasional yang realistis:
+        // 1. Biaya Dasar Dermaga / Ocean Freight Handling Base: Rp 1.200.000
+        // 2. Biaya Tempuh Samudra: Rp 650 per km jarak laut
+        // 3. Biaya Muatan Kargo: Rp 1.500 per kg
+        $baseFee = 1200000.00;
+        $distanceFee = $distanceKm * 650.00;
+        $weightFee = max(1.0, $weightKg) * 1500.00;
+
+        $totalCost = $baseFee + $distanceFee + $weightFee;
+
+        // Bulatkan ke kelipatan Rp 10.000 terdekat untuk tarif yang rapi
+        $roundedCost = round($totalCost / 10000) * 10000;
+
+        // Batas minimal rasional Rp 1.500.000
+        return max(1500000.00, $roundedCost);
     }
 }

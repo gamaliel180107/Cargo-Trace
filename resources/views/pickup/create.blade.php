@@ -355,7 +355,7 @@
                         </div>
                         <select name="destination_location_id" id="destination_location_id" class="w-full text-xs font-semibold border-2 border-slate-300 rounded-lg py-2 px-3 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 text-slate-900 bg-white" onchange="handleDestinationChange()">
                             @foreach ($locations as $loc)
-                                <option value="{{ $loc->id }}" data-name="{{ $loc->name }}" data-city="{{ $loc->city }}" data-country="{{ $loc->country }}" data-code="{{ $loc->code }}">
+                                <option value="{{ $loc->id }}" data-name="{{ $loc->name }}" data-city="{{ $loc->city }}" data-country="{{ $loc->country }}" data-code="{{ $loc->code }}" data-lat="{{ $loc->latitude }}" data-lng="{{ $loc->longitude }}">
                                     {{ $loc->name }} ({{ $loc->city }}, {{ $loc->country }}) - {{ $loc->code }}
                                 </option>
                             @endforeach
@@ -495,8 +495,11 @@
                             <span class="font-black text-cyan-700 text-sm" id="displayPhase1Cost">Rp 18.000</span>
                         </div>
                         <div class="p-2.5 flex items-center justify-between bg-slate-50" id="phase2Row">
-                            <span class="text-slate-600">Fase 2 (Kapal Kargo Luar Negeri)</span>
-                            <span class="font-bold text-indigo-700">Rp 2.500.000 (Setelah Tiba di Hub)</span>
+                            <div>
+                                <span class="text-slate-600 block">Fase 2 (Kapal Kargo Laut)</span>
+                                <span class="text-[10px] text-slate-400">Disesuaikan pelabuhan tujuan & berat</span>
+                            </div>
+                            <span class="font-bold text-indigo-700 text-right" id="displayPhase2Cost">Rp 2.500.000<br><span class="text-[10px] font-normal text-slate-500">(Setelah Tiba di Hub)</span></span>
                         </div>
                     </div>
 
@@ -1155,6 +1158,28 @@
         updateSummaryState();
     }
 
+    // Port coordinates for dynamic Phase 2 estimate
+    const PORT_COORDINATES = {
+        'Port of Tanjung Priok (Jakarta, IDTPP)': { lat: -6.1033, lng: 106.8827 },
+        'Port of Tanjung Perak (Surabaya, IDSUB)': { lat: -7.1995, lng: 112.7303 },
+        'Port of Belawan (Medan, IDBLW)': { lat: 3.7842, lng: 98.6833 },
+        'Port of Tanjung Emas (Semarang, IDSRG)': { lat: -6.9536, lng: 110.4208 },
+        'Port of Makassar (Makassar, IDMAK)': { lat: -5.1213, lng: 119.4116 },
+        'Port of Batu Ampar (Batam, IDBTM)': { lat: 1.1578, lng: 103.9961 },
+        'Port of Singapore (Pasir Panjang Terminal, SGSIN)': { lat: 1.2842, lng: 103.8010 }
+    };
+
+    function calculateHaversineKm(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                  Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return R * c;
+    }
+
     // Kalkulasi Total Ongkir
     function recalculate() {
         let km = parseFloat(distanceInput ? distanceInput.value : 0) || 0;
@@ -1164,6 +1189,30 @@
         if (displayDistance) displayDistance.innerText = km.toFixed(1) + ' KM';
         if (displayPhase1Cost) displayPhase1Cost.innerText = formatRupiah(total);
         if (displayTotalNow) displayTotalNow.innerText = formatRupiah(total);
+
+        // Dynamic Phase 2 calculation in form preview
+        const displayPhase2El = document.getElementById('displayPhase2Cost');
+        if (displayPhase2El && destSelect && destSelect.selectedIndex >= 0) {
+            const selectedOpt = destSelect.options[destSelect.selectedIndex];
+            const destLat = parseFloat(selectedOpt?.getAttribute('data-lat')) || 0;
+            const destLng = parseFloat(selectedOpt?.getAttribute('data-lng')) || 0;
+            const originCity = (senderCityInput?.value || '').trim();
+            const originPort = getClosestPortForCity(originCity);
+            const portCoord = PORT_COORDINATES[originPort] || PORT_COORDINATES['Port of Tanjung Priok (Jakarta, IDTPP)'];
+
+            if (destLat !== 0 && destLng !== 0) {
+                const distSeaKm = calculateHaversineKm(portCoord.lat, portCoord.lng, destLat, destLng);
+                const weightKg = parseFloat(document.getElementById('weight_kg')?.value) || 10.0;
+                const baseFee = 1200000;
+                const distFee = distSeaKm * 650;
+                const weightFee = Math.max(1, weightKg) * 1500;
+                const calcTotal = Math.max(1500000, Math.round((baseFee + distFee + weightFee) / 10000) * 10000);
+
+                displayPhase2El.innerHTML = `${formatRupiah(calcTotal)}<br><span class="text-[10px] font-normal text-slate-500">(Setelah Tiba di Hub)</span>`;
+            } else {
+                displayPhase2El.innerHTML = `Rp 2.500.000<br><span class="text-[10px] font-normal text-slate-500">(Setelah Tiba di Hub)</span>`;
+            }
+        }
     }
 
     // Toggle Jenis Pengiriman Internasional vs Domestik
