@@ -1698,7 +1698,8 @@
 
         journeyState.timer = setInterval(() => {
             const totalPoints = journeyState.routePoints.length;
-            const hubArriveProgress = totalPoints > 2 ? (2 / (totalPoints - 1)) * 100 : 25;
+            const hubIdx = journeyState.hubIndex || 2;
+            const hubArriveProgress = totalPoints > 1 ? (hubIdx / (totalPoints - 1)) * 100 : 25;
             const isIntl = journeyState.activeShipment ? journeyState.activeShipment.is_international : true;
             const isPhase2Paid = journeyState.activeShipment ? Boolean(journeyState.activeShipment.phase2_paid) : false;
 
