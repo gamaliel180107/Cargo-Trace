@@ -787,8 +787,9 @@
                 // To Manila Philippines
                 if (originIsBelawan) {
                     points.push({ type: 'sea', name: 'Selat Malaka Tengah (Pesisir Bagan Siapi-api)', lat: 2.80, lng: 101.20, speed: '20 Knots' });
-                    points.push({ type: 'sea', name: 'Selat Malaka Selatan (Pesisir Dumai/Bengkalis)', lat: 1.80, lng: 102.50, speed: '19 Knots' });
-                    points.push({ type: 'sea', name: 'Selat Singapura Timur', lat: 1.30, lng: 104.40, speed: '18 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Malaka Selatan (Perairan Kukup)', lat: 1.28, lng: 103.35, speed: '19 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Singapura (TSS Corridor Selatan)', lat: 1.18, lng: 103.80, speed: '17 Knots' });
+                    points.push({ type: 'sea', name: 'Perairan Timur Bintan', lat: 1.25, lng: 104.55, speed: '18 Knots' });
                     points.push({ type: 'sea', name: 'Laut Natuna Utara', lat: 4.80, lng: 108.50, speed: '21 Knots' });
                 } else if (originIsMakassar) {
                     points.push({ type: 'sea', name: 'Selat Makassar', lat: -1.00, lng: 118.50, speed: '20 Knots' });
@@ -800,11 +801,12 @@
                 points.push({ type: 'sea', name: 'Laut Cina Selatan (Barat Palawan)', lat: 9.50, lng: 116.50, speed: '22 Knots' });
                 points.push({ type: 'dest', name: destName, lat: destCoord[0], lng: destCoord[1], speed: 'Sandar di Dermaga' });
             } else if (destCode.includes('BNMUA')) {
-                // To Brunei Darussalam (Muara Port) - Jalur laut resmi: Menelusuri Selat Malaka, belok di Selat Singapura ke Laut Cina Selatan
+                // To Brunei Darussalam (Muara Port) - Menelusuri Selat Malaka, masuk celah laut selatan Singapura (TSS Corridor), lalu ke timur Batam/Bintan
                 if (originIsBelawan) {
                     points.push({ type: 'sea', name: 'Selat Malaka Tengah (Perairan Bagan Siapi-api)', lat: 2.80, lng: 101.20, speed: '20 Knots' });
-                    points.push({ type: 'sea', name: 'Selat Malaka Selatan (Perairan Kukup)', lat: 1.40, lng: 103.20, speed: '19 Knots' });
-                    points.push({ type: 'sea', name: 'Selat Singapura Timur (Pesisir Batam/Bintan)', lat: 1.30, lng: 104.40, speed: '18 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Malaka Selatan (Perairan Kukup)', lat: 1.28, lng: 103.35, speed: '19 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Singapura (TSS Corridor Selatan)', lat: 1.18, lng: 103.80, speed: '17 Knots' });
+                    points.push({ type: 'sea', name: 'Perairan Timur Bintan', lat: 1.25, lng: 104.55, speed: '18 Knots' });
                     points.push({ type: 'sea', name: 'Laut Natuna / Laut Cina Selatan', lat: 2.50, lng: 107.50, speed: '21 Knots' });
                 } else {
                     points.push({ type: 'sea', name: 'Selat Bangka / Laut Natuna', lat: -1.20, lng: 106.00, speed: '19 Knots' });
@@ -816,7 +818,7 @@
                 // To Timor Leste (Port of Dili)
                 if (originIsBelawan) {
                     points.push({ type: 'sea', name: 'Selat Malaka Tengah', lat: 2.80, lng: 101.20, speed: '20 Knots' });
-                    points.push({ type: 'sea', name: 'Selat Malaka Selatan', lat: 1.40, lng: 103.20, speed: '19 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Malaka Selatan', lat: 1.28, lng: 103.35, speed: '19 Knots' });
                     points.push({ type: 'sea', name: 'Laut Jawa Timur', lat: -6.50, lng: 114.50, speed: '20 Knots' });
                 } else {
                     points.push({ type: 'sea', name: 'Laut Flores / Selat Lombok', lat: -8.20, lng: 116.50, speed: '20 Knots' });
@@ -824,15 +826,16 @@
                 points.push({ type: 'sea', name: 'Laut Sawu / Perairan Alor', lat: -8.60, lng: 124.20, speed: '21 Knots' });
                 points.push({ type: 'dest', name: destName, lat: destCoord[0], lng: destCoord[1], speed: 'Sandar di Dermaga' });
             } else if (destCode.includes('THLCH') || destCode.includes('KHPNH') || destCode.includes('LAVTE')) {
-                // To Thailand, Cambodia, Laos - Memutari Selat Malaka & Selat Singapura ke Teluk Thailand
+                // To Thailand, Cambodia, Laos - Memutari celah laut selatan Singapura ke Teluk Thailand
                 if (originIsBelawan) {
                     points.push({ type: 'sea', name: 'Selat Malaka Tengah (Perairan Bagan Siapi-api)', lat: 2.80, lng: 101.20, speed: '20 Knots' });
-                    points.push({ type: 'sea', name: 'Selat Malaka Selatan (Perairan Kukup)', lat: 1.40, lng: 103.20, speed: '19 Knots' });
-                    points.push({ type: 'sea', name: 'Selat Singapura Timur', lat: 1.35, lng: 104.45, speed: '18 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Malaka Selatan (Perairan Kukup)', lat: 1.28, lng: 103.35, speed: '19 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Singapura (TSS Corridor Selatan)', lat: 1.18, lng: 103.80, speed: '17 Knots' });
+                    points.push({ type: 'sea', name: 'Perairan Timur Bintan', lat: 1.30, lng: 104.55, speed: '18 Knots' });
                     points.push({ type: 'sea', name: 'Laut Cina Selatan Barat (Pesisir Timur Malaysia)', lat: 4.50, lng: 104.80, speed: '21 Knots' });
                 } else {
                     points.push({ type: 'sea', name: 'Selat Bangka / Laut Natuna', lat: -1.80, lng: 105.80, speed: '19 Knots' });
-                    points.push({ type: 'sea', name: 'Selat Singapura Timur', lat: 1.35, lng: 104.45, speed: '18 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Singapura Timur', lat: 1.25, lng: 104.55, speed: '18 Knots' });
                     points.push({ type: 'sea', name: 'Laut Cina Selatan Barat', lat: 4.50, lng: 104.80, speed: '21 Knots' });
                 }
                 points.push({ type: 'sea', name: 'Teluk Thailand', lat: 8.50, lng: 102.00, speed: '22 Knots' });
@@ -841,8 +844,9 @@
                 // To Vietnam (Cat Lai / Saigon)
                 if (originIsBelawan) {
                     points.push({ type: 'sea', name: 'Selat Malaka Tengah', lat: 2.80, lng: 101.20, speed: '20 Knots' });
-                    points.push({ type: 'sea', name: 'Selat Malaka Selatan', lat: 1.40, lng: 103.20, speed: '19 Knots' });
-                    points.push({ type: 'sea', name: 'Selat Singapura Timur', lat: 1.35, lng: 104.45, speed: '18 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Malaka Selatan (Perairan Kukup)', lat: 1.28, lng: 103.35, speed: '19 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Singapura (TSS Corridor Selatan)', lat: 1.18, lng: 103.80, speed: '17 Knots' });
+                    points.push({ type: 'sea', name: 'Perairan Timur Bintan', lat: 1.30, lng: 104.55, speed: '18 Knots' });
                 } else {
                     points.push({ type: 'sea', name: 'Laut Natuna Selatan', lat: 1.50, lng: 106.00, speed: '20 Knots' });
                 }
@@ -869,10 +873,11 @@
                 }
                 points.push({ type: 'dest', name: destName, lat: destCoord[0], lng: destCoord[1], speed: 'Sandar di Dermaga' });
             } else {
-                // Default Singapore (SGSIN) - Telusuri perairan Selat Malaka sampai dermaga Singapura
+                // Default Singapore (SGSIN) - Masuk dermaga Pasir Panjang dari celah air selatan
                 if (originIsBelawan) {
                     points.push({ type: 'sea', name: 'Selat Malaka Tengah (Pesisir Bagan Siapi-api)', lat: 2.80, lng: 101.20, speed: '20 Knots' });
-                    points.push({ type: 'sea', name: 'Selat Malaka Selatan (Perairan Kukup)', lat: 1.40, lng: 103.20, speed: '19 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Malaka Selatan (Perairan Kukup)', lat: 1.28, lng: 103.35, speed: '19 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Singapura (TSS Celah Laut Selatan)', lat: 1.20, lng: 103.75, speed: '16 Knots' });
                 } else {
                     points.push({ type: 'sea', name: 'Selat Bangka / Laut Jawa', lat: -2.00, lng: 105.80, speed: '19 Knots' });
                     points.push({ type: 'sea', name: 'Selat Riau / Selat Singapura', lat: 1.15, lng: 103.95, speed: '18 Knots' });
