@@ -722,28 +722,50 @@
         const hn = (hubName || '').toLowerCase();
 
         if (sc.includes('banda aceh') && hn.includes('belawan')) {
-            // Jalur Lintas Timur Sumatera (Jalan Nasional 1 / Tol Sibanceh - Pidie - Bireuen - Lhokseumawe - Langsa - Kualasimpang - Pangkalan Brandan - Stabat - Binjai - Belawan)
-            // Mengikuti kelokan jalan pesisir timur Aceh dan dataran rendah Sumatera Utara secara presisi
-            waypoints.push({ type: 'land', name: 'Jalan Tol Sigli - Banda Aceh (Blang Bintang)', lat: 5.5150, lng: 95.4200, speed: '80 km/h' });
-            waypoints.push({ type: 'land', name: 'Jalan Tol Sibanceh (Jantho)', lat: 5.3800, lng: 95.5800, speed: '85 km/h' });
-            waypoints.push({ type: 'land', name: 'Jalan Nasional 1 (Padang Tiji / Pidie)', lat: 5.3700, lng: 95.8300, speed: '65 km/h' });
-            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Kota Sigli)', lat: 5.3850, lng: 95.9600, speed: '60 km/h' });
-            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Lueng Putu / Meureudu)', lat: 5.2500, lng: 96.2500, speed: '65 km/h' });
-            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Bireuen)', lat: 5.2050, lng: 96.7000, speed: '65 km/h' });
-            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Lhoksukon)', lat: 5.0400, lng: 97.3200, speed: '65 km/h' });
-            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Pantai Labu / Panton Labu)', lat: 5.0000, lng: 97.4900, speed: '65 km/h' });
-            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Idi Rayeuk)', lat: 4.9600, lng: 97.7700, speed: '65 km/h' });
-            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Kota Langsa)', lat: 4.4700, lng: 97.9650, speed: '60 km/h' });
-            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Kuala Simpang - Aceh Tamiang)', lat: 4.2800, lng: 98.0500, speed: '65 km/h' });
-            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Pangkalan Brandan)', lat: 4.0200, lng: 98.2800, speed: '65 km/h' });
-            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Tanjung Pura)', lat: 3.9100, lng: 98.4200, speed: '65 km/h' });
-            waypoints.push({ type: 'land', name: 'Jalan Tol Binjai - Langsa (Stabat)', lat: 3.7500, lng: 98.4600, speed: '80 km/h' });
+            // Jalur Jalan Lintas Sumatera (Jalan Nasional 1 - Garis Merah di Peta)
+            // Mengikuti lekukan jalan aspal pesisir utara dan timur Aceh secara detail:
+            // Banda Aceh -> Sibreh -> Seulimeum -> Saree -> Padang Tiji -> Sigli -> Lueng Putu -> Meureudu -> Ulee Glee -> Bireuen -> Matang Glumpang Dua -> Gandapura -> Krueng Geukueh -> Lhokseumawe -> Lhoksukon -> Panton Labu -> Idi Rayeuk -> Peureulak -> Langsa -> Kuala Simpang -> Pangkalan Brandan -> Tanjung Pura -> Stabat -> Binjai -> Belawan
+            waypoints.push({ type: 'land', name: 'Jalan Nasional 1 (Sibreh / Indrapuri)', lat: 5.4300, lng: 95.4300, speed: '60 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Seulimeum)', lat: 5.3400, lng: 95.6300, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Lembah Seulawah / Saree)', lat: 5.3800, lng: 95.7300, speed: '55 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Nasional 1 (Padang Tiji)', lat: 5.3750, lng: 95.8600, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Kota Sigli)', lat: 5.3850, lng: 95.9600, speed: '50 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Beureunuen)', lat: 5.3300, lng: 96.0000, speed: '55 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Lueng Putu)', lat: 5.2750, lng: 96.1500, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Meureudu)', lat: 5.2500, lng: 96.2500, speed: '60 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Ulee Glee)', lat: 5.2300, lng: 96.3800, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Samalanga)', lat: 5.2100, lng: 96.4800, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Kota Bireuen)', lat: 5.2050, lng: 96.7000, speed: '50 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Matang Glumpang Dua)', lat: 5.2000, lng: 96.8200, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Gandapura)', lat: 5.2050, lng: 96.9300, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Krueng Geukueh / Dewantara)', lat: 5.2400, lng: 97.0200, speed: '60 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Batuphat Barat)', lat: 5.2150, lng: 97.0900, speed: '60 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Pintu Masuk Kota Lhokseumawe)', lat: 5.1700, lng: 97.1350, speed: '55 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Punteuet / Blang Mangat)', lat: 5.1300, lng: 97.1650, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Geudong / Samudera Pasai)', lat: 5.1100, lng: 97.2100, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Lhoksukon)', lat: 5.0400, lng: 97.3200, speed: '60 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Panton Labu)', lat: 5.0000, lng: 97.4900, speed: '60 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Arakundo / Simpang Ulim)', lat: 4.9800, lng: 97.6000, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Idi Rayeuk)', lat: 4.9600, lng: 97.7700, speed: '60 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Peureulak)', lat: 4.8000, lng: 97.8800, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Bayeun)', lat: 4.6000, lng: 97.9400, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Kota Langsa)', lat: 4.4700, lng: 97.9650, speed: '50 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Kuala Simpang - Aceh Tamiang)', lat: 4.2800, lng: 98.0500, speed: '60 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Semadam / Perbatasan Sumut)', lat: 4.1600, lng: 98.1500, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Besitang)', lat: 4.0800, lng: 98.2000, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Pangkalan Brandan)', lat: 4.0200, lng: 98.2800, speed: '60 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Tanjung Pura)', lat: 3.9100, lng: 98.4200, speed: '60 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Tol Binjai - Langsa (Gerbang Tol Stabat)', lat: 3.7500, lng: 98.4600, speed: '80 km/h' });
             waypoints.push({ type: 'land', name: 'Jalan Tol Medan - Binjai', lat: 3.6500, lng: 98.5800, speed: '85 km/h' });
             waypoints.push({ type: 'land', name: 'Jalan Tol Belmera (Akses Langsung Pelabuhan Belawan)', lat: 3.7300, lng: 98.6600, speed: '70 km/h' });
         } else if (sc.includes('lhokseumawe') && hn.includes('belawan')) {
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Geudong)', lat: 5.1100, lng: 97.2100, speed: '65 km/h' });
             waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Lhoksukon)', lat: 5.0400, lng: 97.3200, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Panton Labu)', lat: 5.0000, lng: 97.4900, speed: '60 km/h' });
             waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Idi Rayeuk)', lat: 4.9600, lng: 97.7700, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Peureulak)', lat: 4.8000, lng: 97.8800, speed: '65 km/h' });
             waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Kota Langsa)', lat: 4.4700, lng: 97.9650, speed: '60 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Kuala Simpang)', lat: 4.2800, lng: 98.0500, speed: '65 km/h' });
             waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Pangkalan Brandan)', lat: 4.0200, lng: 98.2800, speed: '65 km/h' });
             waypoints.push({ type: 'land', name: 'Jalan Tol Binjai - Langsa (Stabat)', lat: 3.7500, lng: 98.4600, speed: '80 km/h' });
             waypoints.push({ type: 'land', name: 'Jalan Tol Belmera Akses Belawan', lat: 3.7300, lng: 98.6600, speed: '70 km/h' });
