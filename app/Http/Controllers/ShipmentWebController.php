@@ -106,10 +106,34 @@ class ShipmentWebController extends Controller
     public function create(): View
     {
         $carriers = Carrier::where('is_active', true)->orderBy('name')->get();
-        $locations = Location::orderBy('country')->orderBy('city')->get();
         $customers = User::where('role', User::ROLE_CUSTOMER)->orderBy('name')->get();
 
-        return view('shipments.create', compact('carriers', 'locations', 'customers'));
+        // Titik Asal: HANYA pelabuhan / bandara di Indonesia
+        $originLocations = Location::where('country', 'Indonesia')
+            ->orderBy('city')
+            ->get();
+
+        // Titik Tujuan: SAMA DENGAN menu Antar Barang (Indonesia + 10 Negara ASEAN)
+        $allowedCountries = [
+            'Indonesia',
+            'Malaysia',
+            'Philippines',
+            'Singapore',
+            'Thailand',
+            'Brunei Darussalam',
+            'Vietnam',
+            'Laos',
+            'Myanmar',
+            'Cambodia',
+            'Timor Leste',
+        ];
+
+        $destinationLocations = Location::whereIn('country', $allowedCountries)
+            ->orderBy('country')
+            ->orderBy('city')
+            ->get();
+
+        return view('shipments.create', compact('carriers', 'customers', 'originLocations', 'destinationLocations'));
     }
 
     /**

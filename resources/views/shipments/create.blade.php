@@ -43,24 +43,34 @@
             <!-- Origin & Destination -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">{{ __('cargo.origin_label') }} <span class="text-rose-500">*</span></label>
-                    <select name="origin_location_id" required class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-xs font-semibold text-slate-700">{{ __('cargo.origin_label') }} <span class="text-rose-500">*</span></label>
+                        <span class="text-[10px] font-bold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">
+                            🇮🇩 Hanya Pelabuhan Indonesia
+                        </span>
+                    </div>
+                    <select name="origin_location_id" required class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg font-medium text-slate-800">
                         <option value="">{{ __('cargo.select_origin') }}</option>
-                        @foreach ($locations as $loc)
+                        @foreach ($originLocations as $loc)
                             <option value="{{ $loc->id }}" {{ old('origin_location_id') == $loc->id ? 'selected' : '' }}>
-                                {{ $loc->city }}, {{ $loc->country }} — {{ $loc->name }} ({{ $loc->code }})
+                                {{ $loc->city }} — {{ $loc->name }} ({{ $loc->code }})
                             </option>
                         @endforeach
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">{{ __('cargo.dest_label') }} <span class="text-rose-500">*</span></label>
-                    <select name="destination_location_id" required class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-xs font-semibold text-slate-700">{{ __('cargo.dest_label') }} <span class="text-rose-500">*</span></label>
+                        <span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
+                            🌏 Domestik & ASEAN
+                        </span>
+                    </div>
+                    <select name="destination_location_id" required class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg font-medium text-slate-800">
                         <option value="">{{ __('cargo.select_dest') }}</option>
-                        @foreach ($locations as $loc)
+                        @foreach ($destinationLocations as $loc)
                             <option value="{{ $loc->id }}" {{ old('destination_location_id') == $loc->id ? 'selected' : '' }}>
-                                {{ $loc->city }}, {{ $loc->country }} — {{ $loc->name }} ({{ $loc->code }})
+                                {{ $loc->name }} ({{ $loc->city }}, {{ $loc->country }}) - {{ $loc->code }}
                             </option>
                         @endforeach
                     </select>
