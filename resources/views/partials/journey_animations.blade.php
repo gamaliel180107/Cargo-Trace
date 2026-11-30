@@ -833,10 +833,11 @@
                     points.push({ type: 'sea', name: 'Laut Jawa Timur (Utara Madura)', lat: -6.60, lng: 114.80, speed: '20 Knots' });
                 }
                 // Menghindari seluruh daratan kepulauan Flores, Lembata, Pantar, dan Alor melalui laut lepas Utara Flores & Selat Wetar
-                points.push({ type: 'sea', name: 'Laut Flores (Utara Sumbawa)', lat: -7.40, lng: 118.80, speed: '21 Knots' });
-                points.push({ type: 'sea', name: 'Laut Flores Dalam (Utara Flores)', lat: -7.70, lng: 121.80, speed: '21 Knots' });
-                points.push({ type: 'sea', name: 'Perairan Utara Alor / Selat Wetar Barat', lat: -8.05, lng: 124.60, speed: '20 Knots' });
-                points.push({ type: 'sea', name: 'Selat Wetar (Pendekatan Teluk Dili)', lat: -8.35, lng: 125.45, speed: '17 Knots' });
+                points.push({ type: 'sea', name: 'Laut Flores (Utara Sumbawa)', lat: -7.30, lng: 118.80, speed: '21 Knots' });
+                points.push({ type: 'sea', name: 'Laut Flores Dalam (Utara Flores)', lat: -7.50, lng: 122.00, speed: '21 Knots' });
+                points.push({ type: 'sea', name: 'Laut Banda Selatan (Utara Kepulauan Alor)', lat: -7.70, lng: 124.60, speed: '21 Knots' });
+                points.push({ type: 'sea', name: 'Selat Wetar (Timur Alor / Barat Pulau Wetar)', lat: -8.05, lng: 125.40, speed: '20 Knots' });
+                points.push({ type: 'sea', name: 'Pendekatan Pesisir Port of Dili', lat: -8.45, lng: 125.55, speed: '16 Knots' });
                 points.push({ type: 'dest', name: destName, lat: destCoord[0], lng: destCoord[1], speed: 'Sandar di Dermaga' });
             } else if (destCode.includes('THLCH') || destCode.includes('KHPNH') || destCode.includes('LAVTE')) {
                 // To Thailand, Cambodia, Laos - Memutari celah laut selatan Singapura ke Teluk Thailand
