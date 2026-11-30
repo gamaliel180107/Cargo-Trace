@@ -23,17 +23,16 @@ Route::get('/', function () {
 // Database Setup / Migration Helper for Vercel Serverless
 Route::get('/setup-db', function () {
     try {
-        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-        $outputMigrate = \Illuminate\Support\Facades\Artisan::output();
-
-        \Illuminate\Support\Facades\Artisan::call('db:seed', ['--force' => true]);
-        $outputSeed = \Illuminate\Support\Facades\Artisan::output();
+        \Illuminate\Support\Facades\Artisan::call('migrate:fresh', [
+            '--force' => true,
+            '--seed' => true,
+        ]);
+        $output = \Illuminate\Support\Facades\Artisan::output();
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Database migrated and seeded successfully!',
-            'migrate_output' => $outputMigrate,
-            'seed_output' => $outputSeed,
+            'message' => 'Database tables recreated and seeded with all accounts successfully!',
+            'output' => $output,
         ]);
     } catch (\Throwable $e) {
         return response()->json([
