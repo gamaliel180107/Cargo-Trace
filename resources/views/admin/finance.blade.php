@@ -4,32 +4,32 @@
 
 @section('content')
 <div class="space-y-6">
-    <!-- Page Header -->
-    <div class="bg-white p-6 rounded-xl border-2 border-slate-300 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <!-- Page Header with Dark Glassmorphism -->
+    <div class="bg-slate-900/80 backdrop-blur-xl p-6 rounded-2xl border-2 border-cyan-500/40 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-            <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300">
+            <div class="flex items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
                     <i class="fa-solid fa-file-invoice-dollar mr-1"></i> Modul Keuangan & Kas Masuk
                 </span>
-                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-purple-100 text-purple-800 border border-purple-300">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-purple-900/60 text-purple-300 border border-purple-500/40">
                     Khusus Administrator
                 </span>
             </div>
-            <h1 class="text-2xl font-black text-slate-900 tracking-tight border-b-2 border-emerald-500 pb-1 inline-block">
+            <h1 class="text-2xl font-black text-white tracking-tight border-b-2 border-emerald-400/80 pb-1 inline-block drop-shadow">
                 {{ __('cargo.finance_title') }}
             </h1>
-            <p class="text-sm text-slate-600 mt-1">
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
                 {{ __('cargo.finance_subtitle') }}
             </p>
         </div>
 
         <div class="flex items-center gap-2">
-            <a href="{{ route('operator.queue') }}" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-900 text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm">
+            <a href="{{ route('operator.queue') }}" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition-colors flex items-center gap-1.5 shadow-md border border-amber-300">
                 <i class="fa-solid fa-truck-fast"></i>
                 <span>Antrean Jemput Armada</span>
             </a>
-            <a href="{{ route('audit_logs.index') }}" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300 transition-colors flex items-center gap-1.5 shadow-sm">
-                <i class="fa-solid fa-clipboard-check text-slate-500"></i>
+            <a href="{{ route('audit_logs.index') }}" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition-colors flex items-center gap-1.5 shadow-md">
+                <i class="fa-solid fa-clipboard-check text-cyan-400"></i>
                 <span>Audit Log</span>
             </a>
         </div>
@@ -38,76 +38,76 @@
     <!-- Financial KPI Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- 1. Total Kas Masuk Keseluruhan -->
-        <div class="bg-white p-5 rounded-xl border-2 border-slate-300 shadow-sm flex flex-col justify-between hover:border-emerald-400 transition-colors">
-            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-200">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Total Kas Masuk (Semua Fase)</span>
-                <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 flex items-center justify-center text-sm shadow-inner">
+        <div class="bg-slate-900/80 backdrop-blur-xl p-5 rounded-2xl border-2 border-cyan-500/40 shadow-2xl flex flex-col justify-between hover:border-emerald-400/70 transition-colors">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/80">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Total Kas Masuk (Semua Fase)</span>
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center justify-center text-sm shadow-md">
                     <i class="fa-solid fa-vault"></i>
                 </div>
             </div>
             <div class="mt-4">
-                <div class="text-2xl font-black text-emerald-700 tracking-tight">
+                <div class="text-2xl font-black text-emerald-300 tracking-tight drop-shadow">
                     Rp {{ number_format($totalRevenue, 0, ',', '.') }}
                 </div>
-                <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
-                    <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <div class="text-[11px] text-slate-300 mt-1 flex items-center gap-1">
+                    <i class="fa-solid fa-circle-check text-emerald-400"></i>
                     <span>Akumulasi dana riil terbayar</span>
                 </div>
             </div>
         </div>
 
         <!-- 2. Pemasukan Fase 1 (Penjemputan Armada) -->
-        <div class="bg-white p-5 rounded-xl border-2 border-slate-300 shadow-sm flex flex-col justify-between hover:border-cyan-400 transition-colors">
-            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-200">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Pemasukan Fase 1 (Jemput)</span>
-                <div class="w-9 h-9 rounded-lg bg-cyan-500/10 text-cyan-600 border border-cyan-500/20 flex items-center justify-center text-sm shadow-inner">
+        <div class="bg-slate-900/80 backdrop-blur-xl p-5 rounded-2xl border-2 border-cyan-500/40 shadow-2xl flex flex-col justify-between hover:border-cyan-400/70 transition-colors">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/80">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Pemasukan Fase 1 (Jemput)</span>
+                <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 flex items-center justify-center text-sm shadow-md">
                     <i class="fa-solid fa-truck-fast"></i>
                 </div>
             </div>
             <div class="mt-4">
-                <div class="text-2xl font-black text-cyan-700 tracking-tight">
+                <div class="text-2xl font-black text-cyan-300 tracking-tight drop-shadow">
                     Rp {{ number_format($totalPhase1, 0, ',', '.') }}
                 </div>
-                <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
-                    <i class="fa-solid fa-road text-cyan-500"></i>
+                <div class="text-[11px] text-slate-300 mt-1 flex items-center gap-1">
+                    <i class="fa-solid fa-road text-cyan-400"></i>
                     <span>Tarif jarak armada @ Rp 1.500/km</span>
                 </div>
             </div>
         </div>
 
         <!-- 3. Pemasukan Fase 2 (Pelayaran Kapal Internasional) -->
-        <div class="bg-white p-5 rounded-xl border-2 border-slate-300 shadow-sm flex flex-col justify-between hover:border-indigo-400 transition-colors">
-            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-200">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Pemasukan Fase 2 (Kapal Laut)</span>
-                <div class="w-9 h-9 rounded-lg bg-indigo-500/10 text-indigo-600 border border-indigo-500/20 flex items-center justify-center text-sm shadow-inner">
+        <div class="bg-slate-900/80 backdrop-blur-xl p-5 rounded-2xl border-2 border-cyan-500/40 shadow-2xl flex flex-col justify-between hover:border-indigo-400/70 transition-colors">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/80">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Pemasukan Fase 2 (Kapal Laut)</span>
+                <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 flex items-center justify-center text-sm shadow-md">
                     <i class="fa-solid fa-ship"></i>
                 </div>
             </div>
             <div class="mt-4">
-                <div class="text-2xl font-black text-indigo-700 tracking-tight">
+                <div class="text-2xl font-black text-indigo-300 tracking-tight drop-shadow">
                     Rp {{ number_format($totalPhase2, 0, ',', '.') }}
                 </div>
-                <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
-                    <i class="fa-solid fa-anchor text-indigo-500"></i>
+                <div class="text-[11px] text-slate-300 mt-1 flex items-center gap-1">
+                    <i class="fa-solid fa-anchor text-indigo-400"></i>
                     <span>Freight laut samudra ke luar negeri</span>
                 </div>
             </div>
         </div>
 
         <!-- 4. Total Transaksi Berbayar -->
-        <div class="bg-white p-5 rounded-xl border-2 border-slate-300 shadow-sm flex flex-col justify-between hover:border-purple-400 transition-colors">
-            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-200">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Total Transaksi Lunas</span>
-                <div class="w-9 h-9 rounded-lg bg-purple-500/10 text-purple-600 border border-purple-500/20 flex items-center justify-center text-sm shadow-inner">
+        <div class="bg-slate-900/80 backdrop-blur-xl p-5 rounded-2xl border-2 border-cyan-500/40 shadow-2xl flex flex-col justify-between hover:border-purple-400/70 transition-colors">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/80">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Total Transaksi Lunas</span>
+                <div class="w-9 h-9 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-400/30 flex items-center justify-center text-sm shadow-md">
                     <i class="fa-solid fa-receipt"></i>
                 </div>
             </div>
             <div class="mt-4">
-                <div class="text-2xl font-black text-purple-700 tracking-tight">
-                    {{ $shipments->total() }} <span class="text-sm font-semibold text-slate-500">Order</span>
+                <div class="text-2xl font-black text-purple-300 tracking-tight drop-shadow">
+                    {{ $shipments->total() }} <span class="text-sm font-semibold text-slate-400">Order</span>
                 </div>
-                <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
-                    <i class="fa-solid fa-clock-rotate-left text-purple-500"></i>
+                <div class="text-[11px] text-slate-300 mt-1 flex items-center gap-1">
+                    <i class="fa-solid fa-clock-rotate-left text-purple-400"></i>
                     <span>Tercatat di pembukuan kas</span>
                 </div>
             </div>
@@ -115,39 +115,39 @@
     </div>
 
     <!-- Filters Bar -->
-    <div class="bg-white p-5 rounded-xl border-2 border-slate-300 shadow-sm">
+    <div class="bg-slate-900/80 backdrop-blur-xl p-5 rounded-2xl border-2 border-cyan-500/40 shadow-2xl">
         <form action="{{ route('admin.finance') }}" method="GET" class="flex flex-wrap items-end gap-3 text-xs">
             <!-- Start Date -->
             <div>
-                <label class="block text-slate-700 font-bold mb-1">Dari Tanggal:</label>
+                <label class="block text-cyan-200 font-bold mb-1.5">Dari Tanggal:</label>
                 <input type="date" name="start_date" value="{{ $startDate ?? '' }}" 
-                    class="p-2 rounded-lg border border-slate-300 text-slate-800 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    class="p-2.5 rounded-xl border border-slate-700 text-white bg-slate-800/90 focus:outline-none focus:ring-2 focus:ring-cyan-400 shadow-inner">
             </div>
 
             <!-- End Date -->
             <div>
-                <label class="block text-slate-700 font-bold mb-1">Sampai Tanggal:</label>
+                <label class="block text-cyan-200 font-bold mb-1.5">Sampai Tanggal:</label>
                 <input type="date" name="end_date" value="{{ $endDate ?? '' }}" 
-                    class="p-2 rounded-lg border border-slate-300 text-slate-800 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    class="p-2.5 rounded-xl border border-slate-700 text-white bg-slate-800/90 focus:outline-none focus:ring-2 focus:ring-cyan-400 shadow-inner">
             </div>
 
             <!-- Phase Filter -->
             <div>
-                <label class="block text-slate-700 font-bold mb-1">Filter Kategori Fase:</label>
-                <select name="phase" class="p-2 rounded-lg border border-slate-300 text-slate-800 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <option value="ALL" {{ ($phaseFilter ?? 'ALL') === 'ALL' ? 'selected' : '' }}>Semua Pemasukan</option>
-                    <option value="PHASE1" {{ ($phaseFilter ?? '') === 'PHASE1' ? 'selected' : '' }}>Fase 1 Saja (Penjemputan)</option>
-                    <option value="PHASE2" {{ ($phaseFilter ?? '') === 'PHASE2' ? 'selected' : '' }}>Fase 2 Saja (Pelayaran)</option>
+                <label class="block text-cyan-200 font-bold mb-1.5">Filter Kategori Fase:</label>
+                <select name="phase" class="p-2.5 rounded-xl border border-slate-700 text-white bg-slate-800/90 focus:outline-none focus:ring-2 focus:ring-cyan-400 shadow-inner">
+                    <option value="ALL" class="bg-slate-900 text-white" {{ ($phaseFilter ?? 'ALL') === 'ALL' ? 'selected' : '' }}>Semua Pemasukan</option>
+                    <option value="PHASE1" class="bg-slate-900 text-white" {{ ($phaseFilter ?? '') === 'PHASE1' ? 'selected' : '' }}>Fase 1 Saja (Penjemputan)</option>
+                    <option value="PHASE2" class="bg-slate-900 text-white" {{ ($phaseFilter ?? '') === 'PHASE2' ? 'selected' : '' }}>Fase 2 Saja (Pelayaran)</option>
                 </select>
             </div>
 
-            <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-colors shadow-sm flex items-center gap-1.5">
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold transition-all shadow-md border border-emerald-400/30 flex items-center gap-1.5">
                 <i class="fa-solid fa-filter"></i>
                 <span>Terapkan Filter</span>
             </button>
 
             @if ($startDate || $endDate || ($phaseFilter && $phaseFilter !== 'ALL'))
-                <a href="{{ route('admin.finance') }}" class="px-3.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold transition-colors">
+                <a href="{{ route('admin.finance') }}" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition-colors border border-slate-700">
                     Reset Filter
                 </a>
             @endif
@@ -155,13 +155,13 @@
     </div>
 
     <!-- Income Ledger Table -->
-    <div class="bg-white rounded-xl border-2 border-slate-300 shadow-sm overflow-hidden">
-        <div class="px-6 py-4 bg-slate-100 border-b-2 border-slate-300 flex items-center justify-between">
-            <h2 class="text-sm font-black text-slate-800 tracking-wider uppercase flex items-center gap-2">
-                <i class="fa-solid fa-list-check text-emerald-600"></i>
+    <div class="bg-slate-900/80 backdrop-blur-xl rounded-2xl border-2 border-cyan-500/40 shadow-2xl overflow-hidden">
+        <div class="px-6 py-4 bg-slate-950/70 border-b border-slate-700/80 flex items-center justify-between">
+            <h2 class="text-sm font-black text-cyan-300 tracking-wider uppercase flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-cyan-400"></i>
                 Tabel Arus Kas & Rincian Uang Masuk
             </h2>
-            <span class="text-xs text-slate-500 font-semibold">
+            <span class="text-xs text-slate-300 font-semibold">
                 Menampilkan {{ $shipments->count() }} dari {{ $shipments->total() }} catatan pembayaran
             </span>
         </div>
@@ -169,27 +169,27 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="bg-slate-200/90 text-slate-800 text-[11px] font-black uppercase tracking-wider border-b-2 border-slate-300 select-none">
-                        <th class="py-3 px-4 border-r border-slate-300">No. Resi & Tanggal</th>
-                        <th class="py-3 px-4 border-r border-slate-300">Customer & Pengirim</th>
-                        <th class="py-3 px-4 border-r border-slate-300">Rute Pengiriman Kargo</th>
-                        <th class="py-3 px-4 border-r border-slate-300 text-right">Fase 1 (Jemput)</th>
-                        <th class="py-3 px-4 border-r border-slate-300 text-right">Fase 2 (Kapal Laut)</th>
-                        <th class="py-3 px-4 border-r border-slate-300 text-right">Total Nominal</th>
+                    <tr class="bg-slate-950/90 text-cyan-200 text-[11px] font-black uppercase tracking-wider border-b border-slate-700/80 select-none">
+                        <th class="py-3 px-4 border-r border-slate-700/60">No. Resi & Tanggal</th>
+                        <th class="py-3 px-4 border-r border-slate-700/60">Customer & Pengirim</th>
+                        <th class="py-3 px-4 border-r border-slate-700/60">Rute Pengiriman Kargo</th>
+                        <th class="py-3 px-4 border-r border-slate-700/60 text-right">Fase 1 (Jemput)</th>
+                        <th class="py-3 px-4 border-r border-slate-700/60 text-right">Fase 2 (Kapal Laut)</th>
+                        <th class="py-3 px-4 border-r border-slate-700/60 text-right">Total Nominal</th>
                         <th class="py-3 px-4 text-center">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="text-xs text-slate-700 divide-y-2 divide-slate-200">
+                <tbody class="text-xs text-slate-100 divide-y divide-slate-800">
                     @forelse ($shipments as $s)
                         @php
                             $subtotal = 0;
                             if ($s->phase1_paid) $subtotal += $s->phase1_cost;
                             if ($s->phase2_paid) $subtotal += $s->phase2_cost;
                         @endphp
-                        <tr class="odd:bg-white even:bg-slate-50/80 hover:bg-emerald-50/50 transition-colors border-b-2 border-slate-200">
+                        <tr class="odd:bg-slate-900/60 even:bg-slate-800/40 hover:bg-cyan-950/50 transition-colors border-b border-slate-800/80">
                             <!-- No Resi & Tanggal -->
-                            <td class="py-3.5 px-4 border-r border-slate-300">
-                                <a href="{{ route('shipments.show', $s->id) }}" class="font-extrabold text-cyan-700 hover:text-cyan-800 font-mono text-xs flex items-center gap-1">
+                            <td class="py-3.5 px-4 border-r border-slate-800/80">
+                                <a href="{{ route('shipments.show', $s->id) }}" class="font-extrabold text-cyan-300 hover:text-cyan-200 font-mono text-xs flex items-center gap-1">
                                     <span>{{ $s->shipment_number }}</span>
                                     <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
                                 </a>
@@ -199,88 +199,81 @@
                             </td>
 
                             <!-- Customer & Pengirim -->
-                            <td class="py-3.5 px-4 border-r border-slate-300">
-                                <div class="font-bold text-slate-900">{{ $s->sender_name }}</div>
-                                <div class="text-[11px] text-slate-500">{{ $s->sender_email }}</div>
-                                <div class="text-[10px] text-slate-600 mt-0.5">
-                                    <i class="fa-solid fa-box text-slate-400 mr-1"></i>{{ $s->cargo_type }} ({{ $s->item_quantity }} unit)
+                            <td class="py-3.5 px-4 border-r border-slate-800/80">
+                                <div class="font-bold text-white">{{ $s->sender_name }}</div>
+                                <div class="text-[11px] text-slate-400">{{ $s->sender_email }}</div>
+                                <div class="text-[10px] text-cyan-300 mt-0.5">
+                                    <i class="fa-solid fa-box text-cyan-400 mr-1"></i>{{ $s->cargo_type }} ({{ $s->item_quantity }} unit)
                                 </div>
                             </td>
 
                             <!-- Rute Pengiriman Kargo -->
-                            <td class="py-3.5 px-4 border-r border-slate-300">
+                            <td class="py-3.5 px-4 border-r border-slate-800/80">
                                 <div class="space-y-1">
-                                    <div class="flex items-center gap-1 font-semibold text-slate-800">
-                                        <i class="fa-solid fa-location-dot text-rose-500 text-[10px]"></i>
-                                        <span>{{ $s->sender_city }}</span>
+                                    <div class="flex items-center gap-1 font-semibold text-white">
+                                        <i class="fa-solid fa-location-dot text-rose-400 text-[10px]"></i>
+                                        <span class="text-cyan-200">{{ $s->sender_city }}</span>
                                         <i class="fa-solid fa-arrow-right text-[10px] text-slate-400"></i>
-                                        <span class="text-cyan-800">{{ $s->closest_port_name ?? 'Pelabuhan Terdekat' }}</span>
+                                        <span class="text-amber-300">{{ $s->closest_port_name ?? 'Pelabuhan Terdekat' }}</span>
                                     </div>
-                                    <div class="text-[11px] text-indigo-700 font-medium flex items-center gap-1">
+                                    <div class="text-[11px] text-indigo-300 font-medium flex items-center gap-1">
                                         <i class="fa-solid fa-anchor text-[10px]"></i>
-                                        <span>Tujuan: {{ $s->destinationLocation?->name ?? 'Pelabuhan Eropa' }}</span>
+                                        <span>{{ $s->destinationLocation?->name ?? 'Tujuan Luar Negeri' }}</span>
                                     </div>
                                 </div>
                             </td>
 
-                            <!-- Fase 1 (Jemput) -->
-                            <td class="py-3.5 px-4 border-r border-slate-300 text-right">
+                            <!-- Nominal Fase 1 -->
+                            <td class="py-3.5 px-4 border-r border-slate-800/80 text-right">
                                 @if ($s->phase1_paid)
-                                    <div class="font-extrabold text-slate-900">
+                                    <div class="font-black text-cyan-300">
                                         Rp {{ number_format($s->phase1_cost, 0, ',', '.') }}
                                     </div>
-                                    <span class="inline-block mt-0.5 px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                                        LUNAS ({{ $s->phase1_paid_at ? \Carbon\Carbon::parse($s->phase1_paid_at)->format('d/m H:i') : 'OK' }})
-                                    </span>
+                                    <div class="text-[10px] text-emerald-400 font-bold flex items-center justify-end gap-1">
+                                        <i class="fa-solid fa-circle-check"></i> Lunas
+                                    </div>
                                 @else
-                                    <span class="text-slate-400 italic">Belum Bayar</span>
+                                    <span class="text-slate-500 font-medium">-</span>
                                 @endif
                             </td>
 
-                            <!-- Fase 2 (Kapal Laut) -->
-                            <td class="py-3.5 px-4 border-r border-slate-300 text-right">
-                                @if ($s->is_international)
-                                    @if ($s->phase2_paid)
-                                        <div class="font-extrabold text-slate-900">
-                                            Rp {{ number_format($s->phase2_cost, 0, ',', '.') }}
-                                        </div>
-                                        <span class="inline-block mt-0.5 px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                                            LUNAS ({{ $s->phase2_paid_at ? \Carbon\Carbon::parse($s->phase2_paid_at)->format('d/m H:i') : 'OK' }})
-                                        </span>
-                                    @else
-                                        <span class="text-rose-500 font-medium">Belum Bayar</span>
-                                    @endif
+                            <!-- Nominal Fase 2 -->
+                            <td class="py-3.5 px-4 border-r border-slate-800/80 text-right">
+                                @if ($s->phase2_paid)
+                                    <div class="font-black text-indigo-300">
+                                        Rp {{ number_format($s->phase2_cost, 0, ',', '.') }}
+                                    </div>
+                                    <div class="text-[10px] text-emerald-400 font-bold flex items-center justify-end gap-1">
+                                        <i class="fa-solid fa-circle-check"></i> Lunas
+                                    </div>
                                 @else
-                                    <span class="text-slate-400">- Domestik -</span>
+                                    <span class="text-slate-500 font-medium">-</span>
                                 @endif
                             </td>
 
-                            <!-- Total Nominal -->
-                            <td class="py-3.5 px-4 border-r border-slate-300 text-right">
-                                <div class="font-black text-emerald-700 text-sm">
+                            <!-- Subtotal Kas Riil -->
+                            <td class="py-3.5 px-4 border-r border-slate-800/80 text-right">
+                                <div class="font-black text-emerald-300 text-sm">
                                     Rp {{ number_format($subtotal, 0, ',', '.') }}
                                 </div>
-                                <span class="text-[9px] text-slate-400 font-semibold block">Diterima Kas</span>
+                                <div class="text-[10px] text-slate-400">
+                                    {{ $s->payment_method ?? 'Transfer Bank / Gateway' }}
+                                </div>
                             </td>
 
                             <!-- Aksi -->
                             <td class="py-3.5 px-4 text-center">
-                                <a href="{{ route('shipments.show', $s->id) }}" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs border border-slate-300 inline-flex items-center gap-1 transition-colors">
+                                <a href="{{ route('shipments.show', $s->id) }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-cyan-600/30 hover:bg-cyan-500/50 text-cyan-200 hover:text-white border border-cyan-400/50 font-bold text-xs transition-colors shadow-sm">
                                     <i class="fa-solid fa-receipt text-[10px]"></i>
-                                    <span>Detail</span>
+                                    <span>Bukti & Resi</span>
                                 </a>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="py-12 text-center text-slate-500">
-                                <div class="max-w-xs mx-auto space-y-2">
-                                    <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-slate-400 text-xl">
-                                        <i class="fa-solid fa-file-invoice"></i>
-                                    </div>
-                                    <div class="font-bold text-slate-700 text-sm">Tidak Ada Transaksi Kas Masuk</div>
-                                    <p class="text-xs text-slate-400">Belum ada pembayaran pengiriman yang masuk sesuai filter periode yang dipilih.</p>
-                                </div>
+                            <td colspan="7" class="py-12 text-center text-slate-400 bg-slate-900/50">
+                                <i class="fa-solid fa-file-invoice text-3xl mb-2 text-slate-500 block"></i>
+                                <span class="font-bold text-sm text-slate-400">Tidak ada riwayat kas masuk pada periode filter ini.</span>
                             </td>
                         </tr>
                     @endforelse
@@ -289,7 +282,7 @@
         </div>
 
         @if ($shipments->hasPages())
-            <div class="p-4 border-t-2 border-slate-300 bg-slate-50">
+            <div class="p-4 border-t border-slate-700/80 bg-slate-950/70">
                 {{ $shipments->links() }}
             </div>
         @endif

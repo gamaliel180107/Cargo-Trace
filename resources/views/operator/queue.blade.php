@@ -143,77 +143,77 @@
                     @forelse ($shipments as $s)
                         <tr id="shipmentRow_{{ $s->shipment_number }}" class="odd:bg-slate-900/60 even:bg-slate-800/40 hover:bg-cyan-950/50 transition-colors border-b border-slate-800/80">
                             <!-- No. Resi & Pelanggan -->
-                            <td class="py-3.5 px-4 border-r border-slate-300">
-                                <a href="{{ route('shipments.show', $s->id) }}" class="font-extrabold text-cyan-700 hover:text-cyan-800 font-mono text-xs flex items-center gap-1">
+                            <td class="py-3.5 px-4 border-r border-slate-800/80">
+                                <a href="{{ route('shipments.show', $s->id) }}" class="font-extrabold text-cyan-300 hover:text-cyan-200 font-mono text-xs flex items-center gap-1">
                                     <span>{{ $s->shipment_number }}</span>
                                     <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
                                 </a>
-                                <div class="font-bold text-slate-900 mt-0.5">{{ $s->sender_name }}</div>
-                                <div class="text-[11px] text-slate-500">{{ $s->sender_email }}</div>
+                                <div class="font-bold text-white mt-1">{{ $s->sender_name }}</div>
+                                <div class="text-[11px] text-slate-400">{{ $s->sender_email }}</div>
                                 <div class="text-[10px] text-slate-400 mt-1">
                                     <i class="fa-regular fa-clock mr-1"></i>{{ $s->created_at->format('d M Y H:i') }}
                                 </div>
                             </td>
 
                             <!-- Alamat Jemput & Pelabuhan Terdekat -->
-                            <td class="py-3.5 px-4 border-r border-slate-300">
-                                <div class="flex items-center gap-1.5 text-slate-900 font-bold">
-                                    <i class="fa-solid fa-location-dot text-rose-500"></i>
+                            <td class="py-3.5 px-4 border-r border-slate-800/80">
+                                <div class="flex items-center gap-1.5 text-white font-bold">
+                                    <i class="fa-solid fa-location-dot text-rose-400"></i>
                                     <span>{{ $s->sender_city }}</span>
                                 </div>
-                                <div class="text-[11px] text-slate-500 mt-0.5">
-                                    Jarak Jemput: <strong>{{ number_format($s->distance_km, 1) }} km</strong>
+                                <div class="text-[11px] text-slate-300 mt-0.5">
+                                    Jarak Jemput: <strong class="text-amber-300">{{ number_format($s->distance_km, 1) }} km</strong>
                                 </div>
-                                <div class="mt-2 pt-1.5 border-t border-slate-200">
-                                    <span class="text-[9px] uppercase tracking-wider font-extrabold text-cyan-800 block">Pelabuhan Terdekat Sistem:</span>
-                                    <span class="font-bold text-cyan-900 text-[11px] flex items-center gap-1 mt-0.5">
-                                        <i class="fa-solid fa-anchor text-cyan-600"></i>
+                                <div class="mt-2 pt-1.5 border-t border-slate-700/80">
+                                    <span class="text-[9px] uppercase tracking-wider font-extrabold text-cyan-300 block">Pelabuhan Terdekat Sistem:</span>
+                                    <span class="font-bold text-cyan-200 text-[11px] flex items-center gap-1 mt-0.5">
+                                        <i class="fa-solid fa-anchor text-cyan-400"></i>
                                         {{ $s->closest_port_name ?? 'Port of Tanjung Priok (Jakarta, IDTPP)' }}
                                     </span>
                                 </div>
                             </td>
 
                             <!-- Tujuan Akhir & Muatan -->
-                            <td class="py-3.5 px-4 border-r border-slate-300">
-                                <div class="font-bold text-slate-900 flex items-center gap-1">
-                                    <i class="fa-solid fa-flag text-indigo-600"></i>
+                            <td class="py-3.5 px-4 border-r border-slate-800/80">
+                                <div class="font-bold text-white flex items-center gap-1">
+                                    <i class="fa-solid fa-flag text-indigo-400"></i>
                                     <span>{{ $s->destinationLocation?->name ?? 'Tujuan Internasional' }}</span>
                                 </div>
-                                <div class="text-[11px] text-slate-600">{{ $s->destinationLocation?->country ?? 'Eropa' }}</div>
+                                <div class="text-[11px] text-slate-300">{{ $s->destinationLocation?->country ?? 'Eropa' }}</div>
                                 @if ($s->receiver_name || $s->destination_address)
-                                    <div class="mt-1.5 p-1.5 rounded bg-indigo-50 border border-indigo-200 text-[10px]">
+                                    <div class="mt-1.5 p-2 rounded-xl bg-indigo-950/70 border border-indigo-500/40 text-[10px]">
                                         @if ($s->receiver_name)
-                                            <div class="font-bold text-indigo-950 flex items-center gap-1">
-                                                <i class="fa-solid fa-user-check text-indigo-600"></i>
+                                            <div class="font-bold text-indigo-200 flex items-center gap-1">
+                                                <i class="fa-solid fa-user-check text-indigo-400"></i>
                                                 <span>Penerima: {{ $s->receiver_name }}</span>
                                             </div>
                                         @endif
                                         @if ($s->destination_address)
-                                            <div class="text-slate-600 mt-0.5 line-clamp-2">
+                                            <div class="text-slate-300 mt-0.5 line-clamp-2">
                                                 <i class="fa-solid fa-map-pin text-slate-400"></i>
                                                 {{ $s->destination_address }}
                                             </div>
                                         @endif
                                     </div>
                                 @endif
-                                <div class="mt-2 text-[11px] bg-slate-100 p-1.5 rounded border border-slate-200">
-                                    <span class="font-semibold text-slate-800">{{ $s->cargo_type }}</span> &bull; 
-                                    <span class="text-slate-600">{{ $s->item_quantity }} unit / {{ number_format($s->weight_kg, 1) }} kg</span>
+                                <div class="mt-2 text-[11px] bg-slate-800/90 p-1.5 rounded-lg border border-slate-700 text-slate-200">
+                                    <span class="font-bold text-cyan-300">{{ $s->cargo_type }}</span> &bull; 
+                                    <span class="font-medium text-slate-300">{{ $s->item_quantity }} unit / {{ number_format($s->weight_kg, 1) }} kg</span>
                                 </div>
                             </td>
 
                             <!-- Status Pembayaran -->
-                            <td class="py-3.5 px-4 border-r border-slate-300">
+                            <td class="py-3.5 px-4 border-r border-slate-800/80">
                                 <div class="space-y-1.5">
                                     <!-- Fase 1 -->
                                     <div class="flex items-center justify-between gap-2 text-[11px]">
-                                        <span class="text-slate-600">Fase 1 (Jemput):</span>
+                                        <span class="text-slate-300 font-medium">Fase 1 (Jemput):</span>
                                         @if ($s->phase1_paid)
-                                            <span class="px-2 py-0.5 rounded font-extrabold text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                            <span class="px-2 py-0.5 rounded-lg font-extrabold text-[10px] bg-emerald-950/80 text-emerald-300 border border-emerald-500/60 shadow-xs">
                                                 LUNAS (Rp {{ number_format($s->phase1_cost, 0, ',', '.') }})
                                             </span>
                                         @else
-                                            <span class="px-2 py-0.5 rounded font-bold text-[10px] bg-amber-100 text-amber-800 border border-amber-300">
+                                            <span class="px-2 py-0.5 rounded-lg font-bold text-[10px] bg-amber-950/80 text-amber-300 border border-amber-500/60">
                                                 BELUM BAYAR
                                             </span>
                                         @endif
@@ -221,14 +221,14 @@
 
                                     <!-- Fase 2 -->
                                     @if ($s->is_international)
-                                        <div class="flex items-center justify-between gap-2 text-[11px] pt-1 border-t border-slate-200">
-                                            <span class="text-slate-600">Fase 2 (Kapal):</span>
+                                        <div class="flex items-center justify-between gap-2 text-[11px] pt-1.5 border-t border-slate-700/80">
+                                            <span class="text-slate-300 font-medium">Fase 2 (Kapal):</span>
                                             @if ($s->phase2_paid)
-                                                <span class="px-2 py-0.5 rounded font-extrabold text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                                <span class="px-2 py-0.5 rounded-lg font-extrabold text-[10px] bg-emerald-950/80 text-emerald-300 border border-emerald-500/60 shadow-xs">
                                                     LUNAS (Rp {{ number_format($s->phase2_cost, 0, ',', '.') }})
                                                 </span>
                                             @else
-                                                <span class="px-2 py-0.5 rounded font-bold text-[10px] bg-rose-100 text-rose-800 border border-rose-300">
+                                                <span class="px-2 py-0.5 rounded-lg font-bold text-[10px] bg-rose-950/80 text-rose-300 border border-rose-500/60">
                                                     BELUM BAYAR
                                                 </span>
                                             @endif
@@ -238,42 +238,42 @@
                             </td>
 
                             <!-- Status Operasi -->
-                            <td class="py-3.5 px-4 border-r border-slate-300">
+                            <td class="py-3.5 px-4 border-r border-slate-800/80">
                                 @if ($s->pickup_status === 'COURIER_DISPATCHED')
-                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-100 text-cyan-800 border border-cyan-300 inline-flex items-center gap-1">
-                                        <i class="fa-solid fa-truck-moving animate-bounce text-cyan-600"></i> Armada Sedang Menjemput
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-950/80 text-cyan-300 border border-cyan-500/60 inline-flex items-center gap-1.5 shadow-sm">
+                                        <i class="fa-solid fa-truck-moving animate-bounce text-cyan-400"></i> Armada Sedang Menjemput
                                     </span>
-                                    <div class="text-[10px] text-slate-500 mt-1">Mobil menuju lokasi penjemputan</div>
+                                    <div class="text-[10px] text-slate-300 mt-1">Mobil menuju lokasi penjemputan</div>
                                 @elseif ($s->pickup_status === 'ARRIVED_AT_HUB')
-                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 border border-blue-300 inline-flex items-center gap-1">
-                                        <i class="fa-solid fa-warehouse text-blue-600"></i> Tiba di Hub Domestik
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-950/80 text-blue-300 border border-blue-500/60 inline-flex items-center gap-1.5 shadow-sm">
+                                        <i class="fa-solid fa-warehouse text-blue-400"></i> Tiba di Hub Domestik
                                     </span>
                                 @elseif ($s->pickup_status === 'WAITING_PHASE2_PAYMENT')
-                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300 inline-flex items-center gap-1">
-                                        <i class="fa-solid fa-hourglass-half text-amber-600"></i> Di Pelabuhan (Tunggu Fase 2)
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-950/80 text-amber-300 border border-amber-500/60 inline-flex items-center gap-1.5 shadow-sm">
+                                        <i class="fa-solid fa-hourglass-half text-amber-400"></i> Di Pelabuhan (Tunggu Fase 2)
                                     </span>
-                                    <div class="text-[10px] text-amber-700 mt-1">Pelanggan telah diberi notifikasi bayar</div>
+                                    <div class="text-[10px] text-amber-300 mt-1 font-medium">Pelanggan telah diberi notifikasi bayar</div>
                                 @elseif ($s->pickup_status === 'PAID_PHASE2_WAITING_VESSEL')
-                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-900 border border-indigo-400 inline-flex items-center gap-1 shadow-sm">
-                                        <i class="fa-solid fa-anchor animate-spin text-indigo-600"></i> Siap Arahkan Kapal
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-indigo-950/80 text-indigo-300 border border-indigo-400/80 inline-flex items-center gap-1.5 shadow-md">
+                                        <i class="fa-solid fa-anchor animate-spin text-indigo-400"></i> Siap Arahkan Kapal
                                     </span>
-                                    <div class="text-[10px] text-indigo-700 font-bold mt-1">Fase 2 LUNAS! Operator tentukan kapal</div>
+                                    <div class="text-[10px] text-indigo-300 font-bold mt-1">Fase 2 LUNAS! Operator tentukan kapal</div>
                                 @elseif ($s->pickup_status === 'INTERNATIONAL_IN_TRANSIT')
-                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 inline-flex items-center gap-1">
-                                        <i class="fa-solid fa-ship text-emerald-600"></i> Kapal Berlayar di Samudra
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-500/60 inline-flex items-center gap-1.5 shadow-sm">
+                                        <i class="fa-solid fa-ship text-emerald-400"></i> Kapal Berlayar di Samudra
                                     </span>
                                     @if ($s->vessel_name)
-                                        <div class="text-[10px] text-emerald-800 font-semibold mt-1">
+                                        <div class="text-[10px] text-emerald-300 font-semibold mt-1">
                                             🚢 {{ $s->vessel_name }} ({{ $s->voyage_code ?? 'VOY' }})
                                         </div>
                                     @endif
                                 @elseif ($s->phase1_paid)
-                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 border border-blue-300 inline-flex items-center gap-1">
-                                        <i class="fa-solid fa-circle-check text-blue-600"></i> Fase 1 Lunas (Siap Jemput)
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-950/80 text-blue-300 border border-blue-500/60 inline-flex items-center gap-1.5 shadow-sm">
+                                        <i class="fa-solid fa-circle-check text-blue-400"></i> Fase 1 Lunas (Siap Jemput)
                                     </span>
                                 @else
-                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-300 inline-flex items-center gap-1">
-                                        <i class="fa-solid fa-clock text-slate-500"></i> Menunggu Bayar Fase 1
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-600 inline-flex items-center gap-1.5">
+                                        <i class="fa-solid fa-clock text-slate-400"></i> Menunggu Bayar Fase 1
                                     </span>
                                 @endif
                             </td>
@@ -285,7 +285,7 @@
                                     @if ($s->phase1_paid && $s->pickup_status === 'PAID_WAITING_DISPATCH')
                                         <form action="{{ route('pickup.dispatchCourier', $s->id) }}" method="POST" class="w-full">
                                             @csrf
-                                            <button type="submit" class="w-full px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow hover:shadow-cyan-500/30 transition-all flex items-center justify-center gap-1.5">
+                                            <button type="submit" class="w-full px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow hover:shadow-cyan-500/30 transition-all flex items-center justify-center gap-1.5 border border-cyan-400/30">
                                                 <i class="fa-solid fa-truck-fast"></i>
                                                 <span>Gerakkan Mobil</span>
                                             </button>
@@ -296,7 +296,7 @@
                                     @if ($s->pickup_status === 'COURIER_DISPATCHED')
                                         <form action="{{ route('pickup.confirmArrivedHub', $s->id) }}" method="POST" class="w-full">
                                             @csrf
-                                            <button type="submit" class="w-full px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow hover:shadow-emerald-500/30 transition-all flex items-center justify-center gap-1.5">
+                                            <button type="submit" class="w-full px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow hover:shadow-emerald-500/30 transition-all flex items-center justify-center gap-1.5 border border-emerald-400/30">
                                                 <i class="fa-solid fa-warehouse"></i>
                                                 <span>Tiba di Pelabuhan</span>
                                             </button>
@@ -306,19 +306,19 @@
                                     <!-- 3. Assign Vessel Modal Trigger -->
                                     @if ($s->pickup_status === 'PAID_PHASE2_WAITING_VESSEL' || ($s->phase2_paid && empty($s->vessel_name)))
                                         <button type="button" onclick="openVesselModal('{{ $s->id }}', '{{ $s->shipment_number }}', '{{ $s->closest_port_name ?? 'Pelabuhan Asal' }}', '{{ $s->destinationLocation?->name ?? 'Pelabuhan Tujuan' }}')"
-                                            class="w-full px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow hover:shadow-indigo-500/30 transition-all flex items-center justify-center gap-1.5 animate-pulse">
-                                            <i class="fa-solid fa-ship"></i>
-                                            <span>Arahkan Kapal Kargo</span>
+                                            class="w-full px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow hover:shadow-indigo-500/30 transition-all flex items-center justify-center gap-1.5 animate-pulse border border-indigo-400/40">
+                                                <i class="fa-solid fa-ship"></i>
+                                                <span>Arahkan Kapal Kargo</span>
                                         </button>
                                     @endif
 
                                     <!-- View Detail & Track in Simulator -->
                                     <div class="flex items-center gap-2 mt-1">
-                                        <button type="button" onclick="trackShipmentInSimulator('{{ $s->shipment_number }}')" class="px-2 py-1 rounded bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-300 text-[11px] font-bold transition-colors flex items-center gap-1 shadow-xs" title="Tampilkan paket ini di Simulator">
-                                            <i class="fa-solid fa-crosshairs text-cyan-600"></i>
+                                        <button type="button" onclick="trackShipmentInSimulator('{{ $s->shipment_number }}')" class="px-2.5 py-1 rounded-xl bg-cyan-950/70 hover:bg-cyan-900/80 text-cyan-200 border border-cyan-500/50 text-[11px] font-bold transition-colors flex items-center gap-1 shadow-sm" title="Tampilkan paket ini di Simulator">
+                                            <i class="fa-solid fa-crosshairs text-cyan-400"></i>
                                             <span>Lacak di Simulator</span>
                                         </button>
-                                        <a href="{{ route('shipments.show', $s->id) }}" class="text-xs text-slate-600 hover:text-cyan-700 font-semibold flex items-center gap-1">
+                                        <a href="{{ route('shipments.show', $s->id) }}" class="text-xs text-slate-300 hover:text-cyan-300 font-semibold flex items-center gap-1">
                                             <i class="fa-solid fa-eye text-[10px]"></i>
                                             <span>Detail</span>
                                         </a>
