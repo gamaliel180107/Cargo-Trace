@@ -511,13 +511,14 @@
             </button>
         </div>
 
-        <!-- Speed Selector Controls -->
+        <!-- Speed Selector Controls (Real-time Realistic Pace & Fast Forward) -->
         <div class="flex items-center gap-2">
-            <span class="text-xs font-bold text-slate-600">Kecepatan:</span>
+            <span class="text-xs font-bold text-slate-600"><i class="fa-solid fa-gauge-high text-cyan-600 mr-1"></i> Kecepatan:</span>
             <div class="inline-flex rounded-lg p-0.5 bg-slate-200 border border-slate-300 text-xs font-bold">
-                <button type="button" onclick="setJourneySpeed(1)" id="spd1Btn" class="px-2.5 py-1 rounded bg-white text-slate-800 shadow-sm transition-all">1x</button>
-                <button type="button" onclick="setJourneySpeed(2)" id="spd2Btn" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-800 transition-all">2x</button>
-                <button type="button" onclick="setJourneySpeed(4)" id="spd4Btn" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-800 transition-all">4x</button>
+                <button type="button" onclick="setJourneySpeed(1)" id="spd1Btn" class="px-2.5 py-1 rounded bg-white text-slate-800 shadow-sm transition-all" title="Kecepatan Alami / Realistis">1x (Normal)</button>
+                <button type="button" onclick="setJourneySpeed(2)" id="spd2Btn" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-800 transition-all" title="Percepat 2x">2x</button>
+                <button type="button" onclick="setJourneySpeed(4)" id="spd4Btn" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-800 transition-all" title="Percepat 4x">4x</button>
+                <button type="button" onclick="setJourneySpeed(8)" id="spd8Btn" class="px-2.5 py-1 rounded text-slate-600 hover:text-slate-800 transition-all" title="Percepat Cepat 8x">8x ⚡</button>
             </div>
         </div>
     </div>
@@ -1457,7 +1458,9 @@
                 return;
             }
 
-            journeyState.progress += (0.4 * journeyState.speedMultiplier * weatherSlowdown);
+            // Realistic simulation base speed: 0.08 per 60ms tick (~75 seconds for full journey at 1x)
+            // User can speed up to 2x, 4x, or 8x with the buttons
+            journeyState.progress += (0.08 * journeyState.speedMultiplier * weatherSlowdown);
 
             if (journeyState.progress >= 100) {
                 journeyState.progress = 0; // Loop back
@@ -1483,6 +1486,7 @@
         const b1 = document.getElementById('spd1Btn');
         const b2 = document.getElementById('spd2Btn');
         const b4 = document.getElementById('spd4Btn');
+        const b8 = document.getElementById('spd8Btn');
 
         const activeClass = "px-2.5 py-1 rounded bg-white text-slate-800 shadow-sm transition-all";
         const inactiveClass = "px-2.5 py-1 rounded text-slate-600 hover:text-slate-800 transition-all";
@@ -1490,6 +1494,7 @@
         if (b1) b1.className = multiplier === 1 ? activeClass : inactiveClass;
         if (b2) b2.className = multiplier === 2 ? activeClass : inactiveClass;
         if (b4) b4.className = multiplier === 4 ? activeClass : inactiveClass;
+        if (b8) b8.className = multiplier === 8 ? activeClass : inactiveClass;
     }
 
     // Auto-init on page load
