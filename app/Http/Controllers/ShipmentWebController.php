@@ -404,6 +404,11 @@ class ShipmentWebController extends Controller
                 ipAddress: $request->ip()
             );
 
+            // Update pickup_status to null or CANCELLED so it is removed from fleet pickup queue
+            $shipment->update([
+                'pickup_status' => null,
+            ]);
+
             // Notify customer if cancelled by staff, or staff if cancelled by customer
             \App\Models\Notification::create([
                 'user_id' => $shipment->customer_id,

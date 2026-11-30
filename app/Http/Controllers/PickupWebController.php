@@ -596,7 +596,8 @@ class PickupWebController extends Controller
         $search = $request->query('search');
 
         $query = Shipment::with(['customer', 'originLocation', 'destinationLocation', 'carrier'])
-            ->whereNotNull('pickup_status');
+            ->whereNotNull('pickup_status')
+            ->where('current_status', '!=', Shipment::STATUS_CANCELLED);
 
         if ($statusFilter !== 'ALL') {
             $query->where('pickup_status', $statusFilter);
@@ -614,12 +615,12 @@ class PickupWebController extends Controller
         $shipments = $query->orderBy('created_at', 'desc')->paginate(12)->withQueryString();
 
         $counts = [
-            'all' => Shipment::whereNotNull('pickup_status')->count(),
-            'waiting_dispatch' => Shipment::where('pickup_status', Shipment::PICKUP_PAID_WAITING_DISPATCH)->count(),
-            'dispatched' => Shipment::where('pickup_status', Shipment::PICKUP_COURIER_DISPATCHED)->count(),
-            'waiting_phase2' => Shipment::where('pickup_status', Shipment::PICKUP_WAITING_PHASE2_PAYMENT)->count(),
-            'waiting_vessel' => Shipment::where('pickup_status', Shipment::PICKUP_PAID_PHASE2_WAITING_VESSEL)->count(),
-            'in_transit' => Shipment::where('pickup_status', Shipment::PICKUP_INTERNATIONAL_IN_TRANSIT)->count(),
+            'all' => Shipment::whereNotNull('pickup_status')->where('current_status', '!=', Shipment::STATUS_CANCELLED)->count(),
+            'waiting_dispatch' => Shipment::where('pickup_status', Shipment::PICKUP_PAID_WAITING_DISPATCH)->where('current_status', '!=', Shipment::STATUS_CANCELLED)->count(),
+            'dispatched' => Shipment::where('pickup_status', Shipment::PICKUP_COURIER_DISPATCHED)->where('current_status', '!=', Shipment::STATUS_CANCELLED)->count(),
+            'waiting_phase2' => Shipment::where('pickup_status', Shipment::PICKUP_WAITING_PHASE2_PAYMENT)->where('current_status', '!=', Shipment::STATUS_CANCELLED)->count(),
+            'waiting_vessel' => Shipment::where('pickup_status', Shipment::PICKUP_PAID_PHASE2_WAITING_VESSEL)->where('current_status', '!=', Shipment::STATUS_CANCELLED)->count(),
+            'in_transit' => Shipment::where('pickup_status', Shipment::PICKUP_INTERNATIONAL_IN_TRANSIT)->where('current_status', '!=', Shipment::STATUS_CANCELLED)->count(),
         ];
 
         $carriers = Carrier::where('is_active', true)->get();
