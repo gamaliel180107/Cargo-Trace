@@ -13,26 +13,26 @@ return new class extends Migration
     {
         Schema::table('shipments', function (Blueprint $table) {
             // Sender Biodata
-            $table->string('sender_name')->nullable()->after('customer_id');
-            $table->string('sender_email')->nullable()->after('sender_name');
-            $table->string('sender_city')->nullable()->after('sender_email');
-            $table->integer('item_quantity')->default(1)->after('cargo_type');
+            $table->string('sender_name')->nullable();
+            $table->string('sender_email')->nullable();
+            $table->string('sender_city')->nullable();
+            $table->integer('item_quantity')->default(1);
 
             // Distance & Phase 1 Pricing (Rp 1.500 / km)
-            $table->decimal('distance_km', 10, 2)->default(10.00)->after('volume_cbm');
-            $table->decimal('rate_per_km', 10, 2)->default(1500.00)->after('distance_km');
-            $table->decimal('phase1_cost', 12, 2)->default(15000.00)->after('rate_per_km');
-            $table->boolean('phase1_paid')->default(false)->after('phase1_cost');
-            $table->dateTime('phase1_paid_at')->nullable()->after('phase1_paid');
+            $table->decimal('distance_km', 10, 2)->default(10.00);
+            $table->decimal('rate_per_km', 10, 2)->default(1500.00);
+            $table->decimal('phase1_cost', 12, 2)->default(15000.00);
+            $table->boolean('phase1_paid')->default(false);
+            $table->dateTime('phase1_paid_at')->nullable();
 
             // International Dispatch & Phase 2 Pricing
-            $table->boolean('is_international')->default(true)->after('phase1_paid_at');
-            $table->decimal('phase2_cost', 12, 2)->default(2500000.00)->after('is_international');
-            $table->boolean('phase2_paid')->default(false)->after('phase2_cost');
-            $table->dateTime('phase2_paid_at')->nullable()->after('phase2_paid');
+            $table->boolean('is_international')->default(true);
+            $table->decimal('phase2_cost', 12, 2)->default(2500000.00);
+            $table->boolean('phase2_paid')->default(false);
+            $table->dateTime('phase2_paid_at')->nullable();
 
             // Fleet & Pickup Lifecycle Stage
-            $table->string('pickup_status', 50)->default('WAITING_PAYMENT')->after('phase2_paid_at');
+            $table->string('pickup_status', 50)->default('WAITING_PAYMENT');
         });
     }
 

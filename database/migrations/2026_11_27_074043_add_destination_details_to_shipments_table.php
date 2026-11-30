@@ -14,8 +14,8 @@ return new class extends Migration
     public function up()
     {
         Schema::table('shipments', function (Blueprint $table) {
-            $table->string('receiver_name')->nullable()->after('destination_location_id');
-            $table->text('destination_address')->nullable()->after('receiver_name');
+            $table->string('receiver_name')->nullable();
+            $table->text('destination_address')->nullable();
         });
     }
 

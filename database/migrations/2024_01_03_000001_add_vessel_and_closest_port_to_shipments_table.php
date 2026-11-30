@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('shipments', function (Blueprint $table) {
-            $table->string('closest_port_name')->nullable()->after('sender_city');
-            $table->string('vessel_name')->nullable()->after('carrier_id');
-            $table->string('voyage_code')->nullable()->after('vessel_name');
+            $table->string('closest_port_name')->nullable();
+            $table->string('vessel_name')->nullable();
+            $table->string('voyage_code')->nullable();
         });
     }
 
