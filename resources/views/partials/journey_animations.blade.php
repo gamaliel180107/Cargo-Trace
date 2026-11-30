@@ -1717,18 +1717,10 @@
             }
 
             if (isIntl && !isPhase2Paid && journeyState.progress >= hubArriveProgress) {
-                // If Phase 2 is not paid, car arrives at port and ship stays docked!
-                // Hold progress at hub dock (e.g. 2-3 seconds pause then loop back or hold)
+                // If Phase 2 is not paid, car arrives at port and STOPS COMPLETELY (berhenti total di dermaga hub)
                 journeyState.progress = hubArriveProgress;
                 updateSimulationStep();
-                
-                // Allow user to see the stay state, loop car pickup smoothly after pause
-                if (!journeyState.stayHoldCounter) journeyState.stayHoldCounter = 0;
-                journeyState.stayHoldCounter++;
-                if (journeyState.stayHoldCounter > 45) { // ~3 seconds hold
-                    journeyState.stayHoldCounter = 0;
-                    journeyState.progress = 0; // restart van pickup cycle
-                }
+                pauseGlobalJourney(); // Berhenti total dan matikan timer
                 return;
             }
 
@@ -1746,8 +1738,12 @@
             // User can speed up to 2x, 4x, or 8x with the buttons
             journeyState.progress += (0.08 * journeyState.speedMultiplier);
 
+            // Jika seluruh rute perjalanan sudah selesai 100%, berhenti total
             if (journeyState.progress >= 100) {
-                journeyState.progress = 0; // Loop back
+                journeyState.progress = 100;
+                updateSimulationStep();
+                pauseGlobalJourney(); // Berhenti total di tujuan akhir
+                return;
             }
             updateSimulationStep();
         }, 60);
