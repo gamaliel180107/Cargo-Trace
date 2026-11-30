@@ -83,8 +83,8 @@
     <!-- Charts Row (Chart.js) - Admin & Operator Only -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Status Breakdown Chart -->
-        <div class="bg-white p-5 rounded-xl border-2 border-slate-300 shadow-sm">
-            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-300 mb-4">
+        <div class="bg-white/95 backdrop-blur-md p-5 rounded-2xl border-2 border-slate-300 shadow-xl">
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-200 mb-4">
                 <h3 class="text-sm font-black text-slate-800 flex items-center gap-2">
                     <i class="fa-solid fa-chart-pie text-marine-600"></i>
                     <span>{{ __('cargo.chart_status_title') }}</span>
@@ -97,8 +97,8 @@
         </div>
 
         <!-- Carrier Volume Share Chart -->
-        <div class="bg-white p-5 rounded-xl border-2 border-slate-300 shadow-sm">
-            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-300 mb-4">
+        <div class="bg-white/95 backdrop-blur-md p-5 rounded-2xl border-2 border-slate-300 shadow-xl">
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-200 mb-4">
                 <h3 class="text-sm font-black text-slate-800 flex items-center gap-2">
                     <i class="fa-solid fa-chart-bar text-cyan-600"></i>
                     <span>{{ __('cargo.chart_carrier_title') }}</span>
@@ -113,8 +113,8 @@
     @endif
 
     <!-- Recent Shipments Table Card (Distinct background, border & row styling) -->
-    <div class="bg-white rounded-xl border-2 border-slate-300 shadow-sm overflow-hidden">
-        <div class="px-5 py-3.5 bg-slate-100 border-b-2 border-slate-300 flex items-center justify-between">
+    <div class="bg-white/95 backdrop-blur-md rounded-2xl border-2 border-slate-300 shadow-xl overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-100/90 border-b-2 border-slate-300 flex items-center justify-between">
             <div>
                 <h3 class="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
                     <i class="fa-solid fa-boxes-stacked text-cyan-600"></i>

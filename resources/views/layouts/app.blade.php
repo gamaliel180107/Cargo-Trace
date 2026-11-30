@@ -55,64 +55,80 @@
         }
     </style>
 </head>
-<body class="h-full flex flex-col font-sans antialiased text-slate-800 bg-slate-100">
-    <!-- Navigation Bar -->
-    @include('layouts.navigation')
-
-    <!-- Flash Notification Banners -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-4">
-        @if (session('success'))
-            <div class="rounded-lg bg-emerald-50 border border-emerald-200 p-4 mb-4 flex items-center justify-between shadow-sm">
-                <div class="flex items-center space-x-3 text-emerald-800">
-                    <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>
-                    <span class="text-sm font-medium">{{ session('success') }}</span>
-                </div>
-                <button type="button" onclick="this.parentElement.remove()" class="text-emerald-400 hover:text-emerald-600">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-        @endif
-
-        @if (session('error'))
-            <div class="rounded-lg bg-rose-50 border border-rose-200 p-4 mb-4 flex items-center justify-between shadow-sm">
-                <div class="flex items-center space-x-3 text-rose-800">
-                    <i class="fa-solid fa-triangle-exclamation text-rose-500 text-lg"></i>
-                    <span class="text-sm font-medium">{{ session('error') }}</span>
-                </div>
-                <button type="button" onclick="this.parentElement.remove()" class="text-rose-400 hover:text-rose-600">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-        @endif
-
-        @if ($errors->any())
-            <div class="rounded-lg bg-rose-50 border border-rose-200 p-4 mb-4 shadow-sm">
-                <div class="flex items-center space-x-2 text-rose-800 mb-2">
-                    <i class="fa-solid fa-circle-exclamation text-rose-500"></i>
-                    <span class="text-sm font-semibold">Please check the errors below:</span>
-                </div>
-                <ul class="list-disc list-inside text-xs text-rose-700 space-y-1">
-                    @foreach ($errors->all() as $err)
-                        <li>{{ $err }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+<body class="relative min-h-screen flex flex-col font-sans antialiased text-slate-800 bg-slate-950">
+    <!-- Global Logistics Cinematic Background Image -->
+    <div class="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat pointer-events-none"
+         style="background-image: url('{{ asset('images/global-logistics-bg.jpg') }}'); background-attachment: fixed;">
     </div>
 
-    <!-- Main Content Body -->
-    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-6">
-        @yield('content')
-    </main>
+    <!-- Soft Overlay Gradient to ensure contrast, clarity, and crisp blocks -->
+    <div class="fixed inset-0 z-0 bg-slate-950/70 backdrop-blur-[2px] pointer-events-none"></div>
 
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 space-y-2 sm:space-y-0">
-            <div class="flex items-center space-x-2">
-                <span class="font-bold text-marine-700 tracking-tight flex items-center gap-1.5">
-                    <i class="fa-solid fa-anchor text-marine-600"></i> CargoTrace
-                </span>
-                <span>— Global Shipment Visibility Platform</span>
+    <div class="relative z-10 flex flex-col min-h-screen">
+        <!-- Navigation Bar -->
+        @include('layouts.navigation')
+
+        <!-- Flash Notification Banners -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-4">
+            @if (session('success'))
+                <div class="rounded-xl bg-emerald-950/80 border-2 border-emerald-500/80 backdrop-blur-md p-4 mb-4 flex items-center justify-between shadow-lg">
+                    <div class="flex items-center space-x-3 text-emerald-200">
+                        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+                        <span class="text-sm font-semibold">{{ session('success') }}</span>
+                    </div>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-emerald-400 hover:text-emerald-200">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            @endif
+
+            @if (session('error'))
+                <div class="rounded-xl bg-rose-950/80 border-2 border-rose-500/80 backdrop-blur-md p-4 mb-4 flex items-center justify-between shadow-lg">
+                    <div class="flex items-center space-x-3 text-rose-200">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-400 text-lg"></i>
+                        <span class="text-sm font-semibold">{{ session('error') }}</span>
+                    </div>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-rose-400 hover:text-rose-200">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            @endif
+
+            @if ($errors->any())
+                <div class="rounded-xl bg-rose-950/80 border-2 border-rose-500/80 backdrop-blur-md p-4 mb-4 shadow-lg">
+                    <div class="flex items-center space-x-2 text-rose-200 mb-2">
+                        <i class="fa-solid fa-circle-exclamation text-rose-400"></i>
+                        <span class="text-sm font-bold">Periksa kesalahan input berikut:</span>
+                    </div>
+                    <ul class="list-disc list-inside text-xs text-rose-300 space-y-1">
+                        @foreach ($errors->all() as $err)
+                            <li>{{ $err }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+        </div>
+
+        <!-- Main Content Body -->
+        <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-6">
+            @yield('content')
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-900/90 backdrop-blur-md border-t border-slate-700/80 py-6 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-300 space-y-2 sm:space-y-0">
+                <div class="flex items-center space-x-2">
+                    <span class="font-bold text-cyan-400 tracking-tight flex items-center gap-1.5">
+                        <i class="fa-solid fa-anchor text-cyan-400"></i> CargoTrace
+                    </span>
+                    <span>— Global Shipment Visibility Platform</span>
+                </div>
+                <div>
+                    Koridor Maritim & Darat &bull; Asia Tenggara &rarr; Eropa
+                </div>
+            </div>
+        </footer>
+    </div>
             </div>
             <div>
                 Data & Map attribution: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" class="hover:underline text-marine-600">OpenStreetMap</a> contributors | Weather: <a href="https://open-meteo.com" target="_blank" class="hover:underline text-marine-600">Open-Meteo</a>
