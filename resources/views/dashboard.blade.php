@@ -4,14 +4,18 @@
 <div class="space-y-6">
     <!-- Header Banner Block with Animated Neon Global Hologram Theme -->
     <div class="relative overflow-hidden bg-gradient-to-r from-slate-950 via-[#030d1d] to-[#041933] p-6 sm:p-7 rounded-2xl border-2 border-cyan-500/50 shadow-2xl text-white">
-        <!-- Animated Rotating Glowing 3D Globe Visual -->
-        <div class="absolute -right-10 -bottom-16 sm:-right-6 sm:-bottom-20 w-64 h-64 sm:w-80 sm:h-80 pointer-events-none select-none opacity-85 mix-blend-screen z-0">
-            <!-- Ambient Backlight Pulse -->
-            <div class="absolute inset-0 rounded-full bg-cyan-500/20 blur-2xl animate-pulse"></div>
-            <div class="absolute inset-4 rounded-full bg-amber-500/20 blur-xl"></div>
-            <!-- Rotating Holographic Neon Globe Image -->
-            <img src="{{ asset('images/neon-globe.jpg') }}" alt="Global Logistics Network" 
-                 class="w-full h-full object-contain rounded-full shadow-inner animate-[spin_32s_linear_infinite] drop-shadow-[0_0_35px_rgba(34,211,238,0.7)]" />
+        <!-- Animated Rotating Glowing 3D Globe Sphere (Only Globe Rotates, Zero Box Edges) -->
+        <div class="absolute -right-8 -bottom-16 sm:-right-4 sm:-bottom-16 w-60 h-60 sm:w-72 sm:h-72 pointer-events-none select-none z-0">
+            <!-- Stationary Ambient Aura / Glow (Does not spin) -->
+            <div class="absolute inset-2 rounded-full bg-cyan-500/25 blur-2xl"></div>
+            <div class="absolute inset-8 rounded-full bg-amber-500/15 blur-xl"></div>
+            
+            <!-- Perfectly Circular Mask for the Globe -->
+            <div class="w-full h-full rounded-full overflow-hidden p-0.5">
+                <!-- Only the Globe Sphere spins smoothly -->
+                <img src="{{ asset('images/neon-globe-sphere.png') }}" alt="Global Logistics Network" 
+                     class="w-full h-full object-cover rounded-full animate-[spin_32s_linear_infinite] drop-shadow-[0_0_25px_rgba(34,211,238,0.8)]" />
+            </div>
         </div>
 
         <!-- Subtle Tech Grid Line Overlay -->
