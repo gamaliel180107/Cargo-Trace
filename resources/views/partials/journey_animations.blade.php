@@ -62,8 +62,10 @@
             'vessel_name' => $sItem->vessel_name ?? 'MV Nusantara Global Express',
             'voyage_code' => $sItem->voyage_code ?? 'VOY-2026-ASEAN',
             'is_international' => (bool) $sItem->is_international,
+            'phase1_paid' => (bool) ($sItem->phase1_paid ?? false),
             'phase2_paid' => (bool) ($sItem->phase2_paid ?? false),
             'pickup_status' => $sItem->pickup_status ?? 'WAITING_DISPATCH',
+            'current_status' => $sItem->current_status ?? 'CREATED',
             'has_weather_delay' => $hasException,
             'distance_km' => (float) ($sItem->distance_km ?? 15.0),
             'cargo_type' => $sItem->cargo_type ?? 'Kargo Umum',
@@ -1343,7 +1345,14 @@
         const curLat = p1.lat + (p2.lat - p1.lat) * ratio;
         const curLng = p1.lng + (p2.lng - p1.lng) * ratio;
 
-        // Check if Phase 2 (Ocean Leg) is allowed to sail
+        // Check lifecycle gating:
+        // 1. Has Operator dispatched the pickup courier car?
+        // Allowed to drive pickup only if pickup_status is COURIER_DISPATCHED or already past it!
+        const pickupStatus = journeyState.activeShipment ? (journeyState.activeShipment.pickup_status || '') : '';
+        const isCourierDispatched = ['COURIER_DISPATCHED', 'ARRIVED_AT_HUB', 'WAITING_PHASE2_PAYMENT', 'PAID_PHASE2_WAITING_VESSEL', 'INTERNATIONAL_IN_TRANSIT', 'COMPLETED'].includes(pickupStatus);
+        const isCarWaitingDispatch = !isCourierDispatched;
+
+        // 2. Check if Phase 2 (Ocean Leg) is allowed to sail
         // If international shipment and phase 2 is not paid yet, ship STAYS at origin hub port!
         const isIntl = journeyState.activeShipment ? journeyState.activeShipment.is_international : true;
         const isPhase2Paid = journeyState.activeShipment ? Boolean(journeyState.activeShipment.phase2_paid) : false;
@@ -1355,9 +1364,11 @@
         // Is it land phase (index < 2) or ocean phase?
         const isLandPhase = idx < 2;
 
-        // Effective speed adjusted by bad weather or waiting payment
+        // Effective speed adjusted by courier status, bad weather or waiting payment
         let effectiveSpeed = p1.speed;
-        if (isStayingAtPort && !isLandPhase) {
+        if (isCarWaitingDispatch) {
+            effectiveSpeed = '0 km/h (Menunggu Operator Memberangkatkan Mobil Kurir)';
+        } else if (isStayingAtPort && !isLandPhase) {
             effectiveSpeed = '0 Knots (Bersandar di Dermaga Hub - Menunggu Bayar Fase 2)';
         } else if (journeyState.hasWeatherObstacle) {
             if (isLandPhase) {
@@ -1381,8 +1392,13 @@
         if (hudProgress) hudProgress.style.width = journeyState.progress + '%';
 
         if (isLandPhase) {
-            if (hudTitle) hudTitle.innerText = "Tahap 1: Armada Mobil Kurir Menjemput Kargo";
-            if (hudDesc) hudDesc.innerText = `Menuju: ${p2.name} (${effectiveSpeed})`;
+            if (isCarWaitingDispatch) {
+                if (hudTitle) hudTitle.innerText = "Tahap 1: Menunggu Mobil Diberangkatkan Operator";
+                if (hudDesc) hudDesc.innerText = `Armada mobil kurir standby di pangkalan / lokasi penjemputan (${p1.name}). Operator belum memberangkatkan kurir.`;
+            } else {
+                if (hudTitle) hudTitle.innerText = "Tahap 1: Armada Mobil Kurir Menjemput Kargo";
+                if (hudDesc) hudDesc.innerText = `Menuju: ${p2.name} (${effectiveSpeed})`;
+            }
             if (hudPhase2Box) hudPhase2Box.classList.add('hidden');
         } else {
             if (isStayingAtPort) {
@@ -1404,7 +1420,13 @@
             if (isLandPhase) {
                 if (vanIconEl) vanIconEl.classList.remove('hidden');
                 if (shipIconEl) shipIconEl.classList.add('hidden');
-                if (journeyState.markers.van) journeyState.markers.van.setLatLng([curLat, curLng]);
+                if (isCarWaitingDispatch) {
+                    // Car stays parked at Origin Customer Location!
+                    const origPt = journeyState.routePoints[0];
+                    if (journeyState.markers.van) journeyState.markers.van.setLatLng([origPt.lat, origPt.lng]);
+                } else {
+                    if (journeyState.markers.van) journeyState.markers.van.setLatLng([curLat, curLng]);
+                }
             } else {
                 if (vanIconEl) vanIconEl.classList.add('hidden');
                 if (shipIconEl) shipIconEl.classList.remove('hidden');
@@ -1434,8 +1456,13 @@
         // Update Detailed Zoom Views (Van & Ship Canvas)
         const vanMover = document.getElementById('vanMoverDetail');
         if (vanMover) {
-            const vanPercent = isLandPhase ? (journeyState.progress / (hubArriveProgress || 20)) * 75 + 10 : 85;
-            vanMover.style.left = Math.min(85, Math.max(10, vanPercent)) + '%';
+            if (isCarWaitingDispatch) {
+                // Stay parked at customer pickup location in Zoom Canvas
+                vanMover.style.left = '10%';
+            } else {
+                const vanPercent = isLandPhase ? (journeyState.progress / (hubArriveProgress || 20)) * 75 + 10 : 85;
+                vanMover.style.left = Math.min(85, Math.max(10, vanPercent)) + '%';
+            }
         }
 
         const shipMover = document.getElementById('shipMoverDetail');
@@ -1471,6 +1498,16 @@
 
             // Bad weather slows down playback advance
             const weatherSlowdown = journeyState.hasWeatherObstacle ? 0.45 : 1.0;
+
+            const pickupStatus = journeyState.activeShipment ? (journeyState.activeShipment.pickup_status || '') : '';
+            const isCourierDispatched = ['COURIER_DISPATCHED', 'ARRIVED_AT_HUB', 'WAITING_PHASE2_PAYMENT', 'PAID_PHASE2_WAITING_VESSEL', 'INTERNATIONAL_IN_TRANSIT', 'COMPLETED'].includes(pickupStatus);
+
+            // If operator has NOT dispatched the courier yet, car stays parked at customer origin!
+            if (!isCourierDispatched) {
+                journeyState.progress = 0;
+                updateSimulationStep();
+                return;
+            }
 
             if (isIntl && !isPhase2Paid && journeyState.progress >= hubArriveProgress) {
                 // If Phase 2 is not paid, car arrives at port and ship stays docked!
