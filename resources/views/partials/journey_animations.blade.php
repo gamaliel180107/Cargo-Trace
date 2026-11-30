@@ -817,15 +817,26 @@
                 points.push({ type: 'sea', name: 'Pesisir Barat Laut Kalimantan (Serawak)', lat: 3.80, lng: 112.50, speed: '21 Knots' });
                 points.push({ type: 'dest', name: destName, lat: destCoord[0], lng: destCoord[1], speed: 'Sandar di Dermaga' });
             } else if (destCode.includes('TLDIL')) {
-                // To Timor Leste (Port of Dili)
+                // To Timor Leste (Port of Dili [-8.5530, 125.5730])
+                // Jalur pelayaran realistis: Melintasi perairan utara kepulauan Nusa Tenggara (Laut Jawa -> Laut Bali -> Laut Flores -> Selat Wetar -> Teluk Dili)
                 if (originIsBelawan) {
-                    points.push({ type: 'sea', name: 'Selat Malaka Tengah', lat: 2.80, lng: 101.20, speed: '20 Knots' });
-                    points.push({ type: 'sea', name: 'Selat Malaka Selatan', lat: 1.28, lng: 103.35, speed: '19 Knots' });
-                    points.push({ type: 'sea', name: 'Laut Jawa Timur', lat: -6.50, lng: 114.50, speed: '20 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Malaka Tengah (Pesisir Bagan Siapi-api)', lat: 2.80, lng: 101.20, speed: '20 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Malaka Selatan (Perairan Kukup)', lat: 1.28, lng: 103.35, speed: '19 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Singapura (TSS Corridor Selatan)', lat: 1.18, lng: 103.80, speed: '17 Knots' });
+                    points.push({ type: 'sea', name: 'Perairan Timur Bintan', lat: 1.25, lng: 104.55, speed: '18 Knots' });
+                    points.push({ type: 'sea', name: 'Selat Karimata / Laut Jawa', lat: -2.80, lng: 108.50, speed: '20 Knots' });
+                    points.push({ type: 'sea', name: 'Laut Jawa Timur (Utara Madura)', lat: -6.50, lng: 114.80, speed: '20 Knots' });
+                } else if (originIsMakassar) {
+                    points.push({ type: 'sea', name: 'Laut Flores Barat', lat: -6.80, lng: 120.50, speed: '20 Knots' });
                 } else {
-                    points.push({ type: 'sea', name: 'Laut Flores / Selat Lombok', lat: -8.20, lng: 116.50, speed: '20 Knots' });
+                    // Dari Tanjung Priok / Tanjung Perak
+                    points.push({ type: 'sea', name: 'Laut Jawa Timur (Utara Madura)', lat: -6.60, lng: 114.80, speed: '20 Knots' });
                 }
-                points.push({ type: 'sea', name: 'Laut Sawu / Perairan Alor', lat: -8.60, lng: 124.20, speed: '21 Knots' });
+                // Menghindari seluruh daratan kepulauan Flores, Lembata, Pantar, dan Alor melalui laut lepas Utara Flores & Selat Wetar
+                points.push({ type: 'sea', name: 'Laut Flores (Utara Sumbawa)', lat: -7.40, lng: 118.80, speed: '21 Knots' });
+                points.push({ type: 'sea', name: 'Laut Flores Dalam (Utara Flores)', lat: -7.70, lng: 121.80, speed: '21 Knots' });
+                points.push({ type: 'sea', name: 'Perairan Utara Alor / Selat Wetar Barat', lat: -8.05, lng: 124.60, speed: '20 Knots' });
+                points.push({ type: 'sea', name: 'Selat Wetar (Pendekatan Teluk Dili)', lat: -8.35, lng: 125.45, speed: '17 Knots' });
                 points.push({ type: 'dest', name: destName, lat: destCoord[0], lng: destCoord[1], speed: 'Sandar di Dermaga' });
             } else if (destCode.includes('THLCH') || destCode.includes('KHPNH') || destCode.includes('LAVTE')) {
                 // To Thailand, Cambodia, Laos - Memutari celah laut selatan Singapura ke Teluk Thailand
