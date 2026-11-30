@@ -1634,6 +1634,11 @@
                     if (journeyState.markers.van) journeyState.markers.van.setLatLng([curLat, curLng]);
                 }
             } else {
+                // Selesai tahap darat: Mobil kurir parkir tetap di pelabuhan tujuan hub & kapal aktif berlayar
+                const hubPoint = journeyState.routePoints[hubIdx];
+                if (journeyState.markers.van) {
+                    journeyState.markers.van.setLatLng([hubPoint.lat, hubPoint.lng]);
+                }
                 if (vanIconEl) vanIconEl.classList.add('hidden');
                 if (shipIconEl) shipIconEl.classList.remove('hidden');
 
