@@ -15,12 +15,20 @@
     $animIsInternational = (bool) ($shipment->is_international ?? true);
     $animPhase2Paid = (bool) ($shipment->phase2_paid ?? false);
 
-    // Check if this shipment has any active weather exception in DB
+    // Check if this shipment has any active weather exception in DB or if Open-Meteo reports harsh weather
     $hasWeatherDelay = false;
     if (isset($shipment) && $shipment->relationLoaded('exceptions')) {
         $hasWeatherDelay = $shipment->exceptions->contains(function ($e) {
             return $e->exception_type === 'WEATHER_DELAY' && !$e->resolved_at;
         });
+    }
+
+    // Auto-detect realtime weather condition from Open-Meteo telemetry
+    $realtimeWindSpeed = isset($weatherData['wind_speed']) ? (float) $weatherData['wind_speed'] : 0.0;
+    $realtimeCondition = isset($weatherData['condition']) ? strtolower($weatherData['condition']) : '';
+    $isRealtimeSevere = $realtimeWindSpeed > 35 || str_contains($realtimeCondition, 'storm') || str_contains($realtimeCondition, 'rain') || str_contains($realtimeCondition, 'badai') || str_contains($realtimeCondition, 'hujan');
+    if ($isRealtimeSevere) {
+        $hasWeatherDelay = true;
     }
 
     // Collect queue shipments if passed from operator queue
@@ -1549,20 +1557,9 @@
         const isLandPhase = idx < hubIdx;
 
         // Bad Weather Emergency Logic:
-        // Mobil: Berhenti di bahu jalan / Rest Area aman karena visibilitas ekstrem / badai lebat
-        // Kapal: Jika cuaca buruk, kapal memutar haluan berlindung dan transit di pelabuhan terdekat
+        // Mobil: Melaju lambat (hujan lebat / jalan licin & berkabut)
+        // Kapal: Menghadapi ombak deras di laut lepas, laju pelayaran melambat drastis & estimasi tiba tertunda (Delay)
         const isBadWeather = journeyState.hasWeatherObstacle;
-        let emergencyShelterPort = null;
-
-        if (isBadWeather && !isLandPhase) {
-            emergencyShelterPort = findNearestEmergencyPort(curLat, curLng);
-            journeyState.weatherSafePort = emergencyShelterPort;
-            // Arahkan posisi kapal berlindung ke pelabuhan transit darurat
-            curLat = emergencyShelterPort.lat;
-            curLng = emergencyShelterPort.lng;
-        } else {
-            journeyState.weatherSafePort = null;
-        }
 
         // Effective speed adjusted by courier status, bad weather or waiting payment
         let effectiveSpeed = p1.speed;
@@ -1572,9 +1569,9 @@
             effectiveSpeed = '0 Knots (Bersandar di Dermaga Hub - Menunggu Bayar Fase 2)';
         } else if (isBadWeather) {
             if (isLandPhase) {
-                effectiveSpeed = '0 km/h (Armada Mobil Berhenti di Rest Area Aman - Badai Ekstrem)';
+                effectiveSpeed = '25 km/h (Hujan Deras & Kabut Tebal - Mobil Melaju Sangat Pelan)';
             } else {
-                effectiveSpeed = `0 Knots (Kapal Berlindung & Transit di ${emergencyShelterPort.name})`;
+                effectiveSpeed = '7 Knots (Ombak Deras & Angin Kencang - Kapal Melambat & Terlambat)';
             }
         }
 
@@ -1594,19 +1591,19 @@
 
         if (isBadWeather) {
             if (isLandPhase) {
-                if (hudTitle) hudTitle.innerText = "⛔ KENDALA CUACA BURUK: Mobil Kurir Berhenti Sementara";
-                if (hudDesc) hudDesc.innerText = `Armada mobil menepi di Rest Area / kantung parkir logistik terdekat (${p1.name}). Perjalanan otomatis dilanjutkan saat cuaca membaik.`;
+                if (hudTitle) hudTitle.innerText = "🌧️ KENDALA CUACA BURUK: Mobil Kurir Melaju Pelan";
+                if (hudDesc) hudDesc.innerText = `Hujan lebat & jarak pandang terbatas di ${p1.name}. Kurir mengurangi kecepatan secara drastis demi keselamatan muatan paket.`;
             } else {
-                if (hudTitle) hudTitle.innerText = "⚓ KENDALA CUACA BURUK: Kapal Transit ke Pelabuhan Darurat";
-                if (hudDesc) hudDesc.innerText = `Gelombang badai ekstrem di rute utama. Kapal memutar haluan & berlindung di ${emergencyShelterPort.name}. Pelayaran otomatis dilanjutkan ke tujuan saat badai reda.`;
+                if (hudTitle) hudTitle.innerText = "🌊 KENDALA OMBAK DERAS: Kapal Melambat & Estimasi Terlambat";
+                if (hudDesc) hudDesc.innerText = `Ombak tinggi & gelombang deras di perairan ${p1.name}. Kapal memotong gelombang dengan kecepatan rendah (7 Knots) sehingga jadwal kedatangan mundur (Delay).`;
             }
             if (hudWeatherBox) {
                 hudWeatherBox.classList.remove('hidden');
                 hudWeatherBox.innerHTML = `
                     <i class="fa-solid fa-triangle-exclamation text-amber-400 text-sm mt-0.5 animate-bounce"></i>
                     <div>
-                        <strong class="font-extrabold text-white block">⚠️ STATUS KENDALA CUACA BURUK (AKTIF KE CUSTOMER, OPERATOR & ADMIN)</strong>
-                        <span>${isLandPhase ? 'Mobil kurir berhenti di shelter aman demi keselamatan paket.' : `Kapal kargo dialihkan transit berlindung di <strong>${emergencyShelterPort.name}</strong>. Keterangan status telah dikirim ke Dasbor Customer, Operator, dan Admin.`}</span>
+                        <strong class="font-extrabold text-white block">⚠️ STATUS KENDALA CUACA REALTIME (AKTIF)</strong>
+                        <span>${isLandPhase ? 'Mobil kurir melambat karena hujan deras dan jalanan licin di jalur darat.' : `Kapal kargo menerjang ombak deras dan badai laut di <strong>${p1.name}</strong>. Kecepatan diturunkan dan waktu tiba tertunda (Keterlambatan Tercatat).`}</span>
                     </div>
                 `;
             }
@@ -1747,23 +1744,19 @@
             }
 
             // When Bad Weather is active:
-            // Mobil berhenti di shelter pinggir jalan / Rest Area
-            // Kapal berhenti berlayar dan tetap transit di pelabuhan perlindungan terdekat sampai cuaca membaik
-            if (journeyState.hasWeatherObstacle) {
-                // Pause animation progress advancement while weather is bad
-                // Begitu cuaca dinormalkan/membaik, timer otomatis memajukan perjalanan kembali
-                updateSimulationStep();
-                return;
-            }
+            // Mobil melambat karena hujan deras dan licin (kecepatan berkurang 60%)
+            // Kapal menerjang ombak deras dan gelombang tinggi di laut (laju pelayaran melambat 70% dan waktu tiba tertunda/delay)
+            const weatherSlowdownFactor = journeyState.hasWeatherObstacle ? 0.35 : 1.0;
 
             // Kecepatan yang seimbang dan alami:
             // Pada fase darat: mobil bergerak stabil menelusuri jalan raya
-            // Pada fase laut: kapal berlayar anggun dan tenang (kecepatan gerak di peta disesuaikan agar tidak melesat kencang)
+            // Pada fase laut: kapal berlayar anggun dan tenang
             const currentIdxFloat = (journeyState.progress / 100) * (totalPoints - 1);
             const isCurrentlyLand = currentIdxFloat < hubIdx;
             
             // Rasio kecepatan: Kapal bergerak dengan ritme tenang dan stabil setara dengan laju mobil
-            const stepDelta = isCurrentlyLand ? 0.08 : 0.025;
+            const baseDelta = isCurrentlyLand ? 0.08 : 0.025;
+            const stepDelta = baseDelta * weatherSlowdownFactor;
             journeyState.progress += (stepDelta * journeyState.speedMultiplier);
 
             // Jika seluruh rute perjalanan sudah selesai 100%, berhenti total
