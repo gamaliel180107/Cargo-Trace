@@ -202,18 +202,18 @@
                                 <div class="font-bold text-white truncate max-w-[180px]">{{ $shipment->cargo_type }}</div>
                                 <div class="text-[10px] text-slate-400 font-medium">{{ number_format($shipment->weight_kg, 1) }} kg</div>
                             </td>
-                            <td class="py-3.5 px-4 border-r border-slate-800/80">
+                            <td class="py-3.5 px-4 border-r border-slate-800/80 whitespace-nowrap">
                                 @php
                                     $statusColors = [
                                         'CREATED'    => 'bg-slate-800 text-slate-300 border-slate-600',
-                                        'BOOKED'     => 'bg-blue-900/60 text-blue-300 border-blue-500/60',
-                                        'PICKED_UP'  => 'bg-indigo-900/60 text-indigo-300 border-indigo-500/60',
-                                        'IN_TRANSIT' => 'bg-amber-900/60 text-amber-300 border-amber-500/60',
-                                        'DELIVERED'  => 'bg-emerald-900/60 text-emerald-300 border-emerald-500/60',
-                                        'CANCELLED'  => 'bg-rose-900/60 text-rose-300 border-rose-500/60',
+                                        'BOOKED'     => 'bg-blue-950/80 text-blue-300 border-blue-500/60',
+                                        'PICKED_UP'  => 'bg-indigo-950/80 text-indigo-300 border-indigo-500/60',
+                                        'IN_TRANSIT' => 'bg-amber-950/80 text-amber-300 border-amber-500/60',
+                                        'DELIVERED'  => 'bg-emerald-950/80 text-emerald-300 border-emerald-500/60',
+                                        'CANCELLED'  => 'bg-rose-950/80 text-rose-300 border-rose-500/60',
                                     ];
                                 @endphp
-                                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold border {{ $statusColors[$shipment->current_status] ?? 'bg-slate-800 text-slate-300' }}">
+                                <span class="inline-block whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold border tracking-wide shadow-sm {{ $statusColors[$shipment->current_status] ?? 'bg-slate-800 text-slate-300' }}">
                                     {{ __('cargo.status_' . $shipment->current_status) }}
                                 </span>
                             </td>
