@@ -2,41 +2,41 @@
 
 @section('content')
 <div class="space-y-6">
-    <!-- Breadcrumb & Top Bar with distinct card and line -->
-    <div class="bg-white p-5 rounded-xl border-2 border-slate-300 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-3 border-b-2 border-cyan-500">
+    <!-- Breadcrumb & Top Bar with Dark Glassmorphism -->
+    <div class="bg-slate-900/80 backdrop-blur-xl p-5 sm:p-6 rounded-2xl border-2 border-cyan-500/40 shadow-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-3 border-b border-cyan-500/30">
             <div>
-                <div class="flex items-center space-x-2 text-xs text-slate-500 mb-1 font-semibold">
-                    <a href="{{ route('shipments.index') }}" class="hover:text-cyan-600 transition-colors">{{ __('cargo.nav_shipments') }}</a>
+                <div class="flex items-center space-x-2 text-xs text-slate-400 mb-1.5 font-semibold">
+                    <a href="{{ route('shipments.index') }}" class="hover:text-cyan-300 transition-colors">{{ __('cargo.nav_shipments') }}</a>
                     <span>&rarr;</span>
-                    <span class="font-mono font-bold text-slate-800">{{ $shipment->shipment_number }}</span>
+                    <span class="font-mono font-bold text-cyan-300">{{ $shipment->shipment_number }}</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
-                    <h1 class="text-2xl font-black text-slate-900 tracking-tight font-mono">
+                    <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight font-mono drop-shadow">
                         {{ $shipment->shipment_number }}
                     </h1>
                     <!-- Status Badge -->
                     @php
                         $statusColors = [
-                            'CREATED'    => 'bg-slate-100 text-slate-700 border-slate-300',
-                            'BOOKED'     => 'bg-blue-100 text-blue-800 border-blue-300',
-                            'PICKED_UP'  => 'bg-indigo-100 text-indigo-800 border-indigo-300',
-                            'IN_TRANSIT' => 'bg-amber-100 text-amber-800 border-amber-300',
-                            'DELIVERED'  => 'bg-emerald-100 text-emerald-800 border-emerald-300',
-                            'CANCELLED'  => 'bg-rose-100 text-rose-800 border-rose-300',
+                            'CREATED'    => 'bg-slate-800 text-slate-300 border-slate-600',
+                            'BOOKED'     => 'bg-blue-900/60 text-blue-300 border-blue-500/60',
+                            'PICKED_UP'  => 'bg-indigo-900/60 text-indigo-300 border-indigo-500/60',
+                            'IN_TRANSIT' => 'bg-amber-900/60 text-amber-300 border-amber-500/60',
+                            'DELIVERED'  => 'bg-emerald-900/60 text-emerald-300 border-emerald-500/60',
+                            'CANCELLED'  => 'bg-rose-900/60 text-rose-300 border-rose-500/60',
                         ];
                     @endphp
-                    <span class="px-2.5 py-1 rounded-md text-xs font-bold border {{ $statusColors[$shipment->current_status] ?? 'bg-slate-100 text-slate-700' }}">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold border {{ $statusColors[$shipment->current_status] ?? 'bg-slate-800 text-slate-300' }}">
                         {{ __('cargo.status_' . $shipment->current_status) }} ({{ $shipment->current_status }})
                     </span>
                     <!-- Delay Badge -->
                     @if ($shipment->is_delayed)
-                        <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-rose-50 text-rose-700 border border-rose-300 flex items-center gap-1.5">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-950/70 text-rose-300 border border-rose-500/60 flex items-center gap-1.5">
                             <i class="fa-solid fa-triangle-exclamation"></i>
                             <span>{{ __('cargo.delayed_badge') }} (+{{ (float) $shipment->delay_hours }}h &bull; {{ $shipment->delay_severity }})</span>
                         </span>
                     @else
-                        <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-300 flex items-center gap-1.5">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-950/70 text-emerald-300 border border-emerald-500/60 flex items-center gap-1.5">
                             <i class="fa-solid fa-circle-check"></i>
                             <span>{{ __('cargo.ontime_badge') }}</span>
                         </span>
@@ -49,14 +49,14 @@
                 @if (!$shipment->isTerminal() && (auth()->check() && (auth()->id() === $shipment->customer_id || auth()->user()->isOperator() || auth()->user()->isAdmin())))
                     <form method="POST" action="{{ route('shipments.cancel', $shipment->id) }}" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan pengiriman #{{ $shipment->shipment_number }}? Tindakan ini bersifat permanen.');">
                         @csrf
-                        <button type="submit" class="inline-flex items-center space-x-1.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition-colors border border-rose-700">
+                        <button type="submit" class="inline-flex items-center space-x-1.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-md transition-colors border border-rose-500">
                             <i class="fa-solid fa-ban"></i>
                             <span>Batal Pengiriman</span>
                         </button>
                     </form>
                 @endif
                 @if ($shipment->phase1_cost > 0)
-                    <a href="{{ route('pickup.payment', $shipment->id) }}" class="inline-flex items-center space-x-1.5 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition-colors border border-cyan-700">
+                    <a href="{{ route('pickup.payment', $shipment->id) }}" class="inline-flex items-center space-x-1.5 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-md transition-colors border border-cyan-400/40">
                         <i class="fa-solid fa-receipt"></i>
                         <span>Status Bayar</span>
                     </a>

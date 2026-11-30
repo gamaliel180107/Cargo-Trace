@@ -4,32 +4,32 @@
 
 @section('content')
 <div class="space-y-6">
-    <!-- Page Header -->
-    <div class="bg-white p-6 rounded-xl border-2 border-slate-300 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <!-- Page Header with Dark Glassmorphism -->
+    <div class="bg-slate-900/80 backdrop-blur-xl p-6 rounded-2xl border-2 border-cyan-500/40 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-            <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-300">
+            <div class="flex items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/40">
                     <i class="fa-solid fa-truck-fast mr-1"></i> Konsol Armada & Pelabuhan
                 </span>
-                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-300">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">
                     Operator & Administrator
                 </span>
             </div>
-            <h1 class="text-2xl font-black text-slate-900 tracking-tight border-b-2 border-amber-500 pb-1 inline-block">
+            <h1 class="text-2xl font-black text-white tracking-tight border-b-2 border-amber-400/80 pb-1 inline-block drop-shadow">
                 {{ __('cargo.queue_title') }}
             </h1>
-            <p class="text-sm text-slate-600 mt-1">
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
                 {{ __('cargo.queue_subtitle') }}
             </p>
         </div>
 
         <div class="flex items-center gap-2">
-            <a href="{{ route('shipments.index') }}" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300 transition-colors flex items-center gap-1.5 shadow-sm">
-                <i class="fa-solid fa-list text-slate-500"></i>
+            <a href="{{ route('shipments.index') }}" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition-colors flex items-center gap-1.5 shadow-md">
+                <i class="fa-solid fa-list text-cyan-400"></i>
                 <span>Semua Pengiriman</span>
             </a>
             @if (auth()->check() && auth()->user()->isAdmin())
-                <a href="{{ route('admin.finance') }}" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm">
+                <a href="{{ route('admin.finance') }}" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-lg shadow-emerald-600/20 border border-emerald-400/30">
                     <i class="fa-solid fa-file-invoice-dollar"></i>
                     <span>Buku Kas & Uang Masuk</span>
                 </a>
@@ -44,7 +44,7 @@
     ])
 
     <!-- Status Tabs & Search Filter -->
-    <div class="bg-white p-5 rounded-xl border-2 border-slate-300 shadow-sm space-y-4">
+    <div class="bg-slate-900/80 backdrop-blur-xl p-5 rounded-2xl border-2 border-cyan-500/40 shadow-2xl space-y-4">
         <!-- Search bar & Quick Stats -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <form action="{{ route('operator.queue') }}" method="GET" class="flex items-center gap-2 flex-1 max-w-md">
@@ -52,77 +52,77 @@
                 <div class="relative w-full">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                     <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Cari No. Resi, nama pengirim, atau kota..." 
-                        class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 bg-slate-50/50">
+                        class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-cyan-400 bg-slate-800/90 text-white placeholder-slate-400 shadow-inner">
                 </div>
-                <button type="submit" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-colors">
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-bold transition-all border border-cyan-400/40 shadow-md">
                     Cari
                 </button>
                 @if ($search)
-                    <a href="{{ route('operator.queue', ['status' => $statusFilter]) }}" class="px-2.5 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition-colors">
+                    <a href="{{ route('operator.queue', ['status' => $statusFilter]) }}" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors border border-slate-700">
                         Reset
                     </a>
                 @endif
             </form>
 
-            <div class="text-xs text-slate-500 font-semibold flex items-center gap-2 self-end sm:self-center">
+            <div class="text-xs text-slate-300 font-semibold flex items-center gap-2 self-end sm:self-center">
                 <span>Total Kiriman di Antrean:</span>
-                <span class="px-2 py-0.5 rounded-full bg-slate-800 text-white font-bold">{{ $counts['all'] }}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-900/80 text-cyan-200 border border-cyan-500/40 font-bold">{{ $counts['all'] }}</span>
             </div>
         </div>
 
         <!-- Filter Tabs -->
-        <div class="flex flex-wrap items-center gap-2 pt-2 border-t-2 border-slate-200">
+        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-700/80">
             <a href="{{ route('operator.queue', ['status' => 'ALL', 'search' => $search]) }}" 
-               class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all border flex items-center gap-1.5 {{ $statusFilter === 'ALL' ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100' }}">
+               class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 {{ $statusFilter === 'ALL' ? 'bg-cyan-600 text-white border-cyan-400 shadow-md' : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-700' }}">
                 <span>Semua Status</span>
-                <span class="px-1.5 py-0.2 rounded-full text-[10px] {{ $statusFilter === 'ALL' ? 'bg-slate-700 text-white' : 'bg-slate-200 text-slate-800' }}">{{ $counts['all'] }}</span>
+                <span class="px-1.5 py-0.2 rounded-full text-[10px] {{ $statusFilter === 'ALL' ? 'bg-cyan-800 text-white' : 'bg-slate-700 text-slate-300' }}">{{ $counts['all'] }}</span>
             </a>
 
             <a href="{{ route('operator.queue', ['status' => 'PAID_WAITING_DISPATCH', 'search' => $search]) }}" 
-               class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all border flex items-center gap-1.5 {{ $statusFilter === 'PAID_WAITING_DISPATCH' ? 'bg-cyan-600 text-white border-cyan-700 shadow-sm' : 'bg-cyan-50 text-cyan-900 border-cyan-300 hover:bg-cyan-100' }}">
+               class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 {{ $statusFilter === 'PAID_WAITING_DISPATCH' ? 'bg-cyan-600 text-white border-cyan-400 shadow-md' : 'bg-slate-800/80 text-cyan-300 border-slate-700 hover:bg-slate-700' }}">
                 <i class="fa-solid fa-truck-ramp-box"></i>
                 <span>Menunggu Dijemput</span>
-                <span class="px-1.5 py-0.2 rounded-full text-[10px] {{ $statusFilter === 'PAID_WAITING_DISPATCH' ? 'bg-cyan-800 text-white' : 'bg-cyan-200 text-cyan-900' }}">{{ $counts['waiting_dispatch'] }}</span>
+                <span class="px-1.5 py-0.2 rounded-full text-[10px] {{ $statusFilter === 'PAID_WAITING_DISPATCH' ? 'bg-cyan-800 text-white' : 'bg-slate-700 text-cyan-300' }}">{{ $counts['waiting_dispatch'] }}</span>
             </a>
 
             <a href="{{ route('operator.queue', ['status' => 'COURIER_DISPATCHED', 'search' => $search]) }}" 
-               class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all border flex items-center gap-1.5 {{ $statusFilter === 'COURIER_DISPATCHED' ? 'bg-blue-600 text-white border-blue-700 shadow-sm' : 'bg-blue-50 text-blue-900 border-blue-300 hover:bg-blue-100' }}">
+               class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 {{ $statusFilter === 'COURIER_DISPATCHED' ? 'bg-blue-600 text-white border-blue-400 shadow-md' : 'bg-slate-800/80 text-blue-300 border-slate-700 hover:bg-slate-700' }}">
                 <i class="fa-solid fa-truck-fast"></i>
                 <span>Armada Bergerak Menjemput</span>
-                <span class="px-1.5 py-0.2 rounded-full text-[10px] {{ $statusFilter === 'COURIER_DISPATCHED' ? 'bg-blue-800 text-white' : 'bg-blue-200 text-blue-900' }}">{{ $counts['dispatched'] }}</span>
+                <span class="px-1.5 py-0.2 rounded-full text-[10px] {{ $statusFilter === 'COURIER_DISPATCHED' ? 'bg-blue-800 text-white' : 'bg-slate-700 text-blue-300' }}">{{ $counts['dispatched'] }}</span>
             </a>
 
             <a href="{{ route('operator.queue', ['status' => 'WAITING_PHASE2_PAYMENT', 'search' => $search]) }}" 
-               class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all border flex items-center gap-1.5 {{ $statusFilter === 'WAITING_PHASE2_PAYMENT' ? 'bg-amber-600 text-white border-amber-700 shadow-sm' : 'bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100' }}">
+               class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 {{ $statusFilter === 'WAITING_PHASE2_PAYMENT' ? 'bg-amber-500 text-slate-950 border-amber-300 shadow-md' : 'bg-slate-800/80 text-amber-300 border-slate-700 hover:bg-slate-700' }}">
                 <i class="fa-solid fa-clock"></i>
                 <span>Tiba di Pelabuhan (Tunggu Fase 2)</span>
-                <span class="px-1.5 py-0.2 rounded-full text-[10px] {{ $statusFilter === 'WAITING_PHASE2_PAYMENT' ? 'bg-amber-800 text-white' : 'bg-amber-200 text-amber-900' }}">{{ $counts['waiting_phase2'] }}</span>
+                <span class="px-1.5 py-0.2 rounded-full text-[10px] {{ $statusFilter === 'WAITING_PHASE2_PAYMENT' ? 'bg-amber-600 text-slate-950' : 'bg-slate-700 text-amber-300' }}">{{ $counts['waiting_phase2'] }}</span>
             </a>
 
             <a href="{{ route('operator.queue', ['status' => 'PAID_PHASE2_WAITING_VESSEL', 'search' => $search]) }}" 
-               class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all border flex items-center gap-1.5 {{ $statusFilter === 'PAID_PHASE2_WAITING_VESSEL' ? 'bg-indigo-600 text-white border-indigo-700 shadow-sm' : 'bg-indigo-50 text-indigo-900 border-indigo-300 hover:bg-indigo-100' }}">
+               class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 {{ $statusFilter === 'PAID_PHASE2_WAITING_VESSEL' ? 'bg-teal-600 text-white border-teal-400 shadow-md' : 'bg-slate-800/80 text-teal-300 border-slate-700 hover:bg-slate-700' }}">
                 <i class="fa-solid fa-ship"></i>
                 <span>Fase 2 Lunas (Siap Arahkan Kapal)</span>
-                <span class="px-1.5 py-0.2 rounded-full text-[10px] {{ $statusFilter === 'PAID_PHASE2_WAITING_VESSEL' ? 'bg-indigo-800 text-white' : 'bg-indigo-200 text-indigo-900' }}">{{ $counts['waiting_vessel'] }}</span>
+                <span class="px-1.5 py-0.2 rounded-full text-[10px] {{ $statusFilter === 'PAID_PHASE2_WAITING_VESSEL' ? 'bg-teal-800 text-white' : 'bg-slate-700 text-teal-300' }}">{{ $counts['waiting_vessel'] }}</span>
             </a>
 
             <a href="{{ route('operator.queue', ['status' => 'INTERNATIONAL_IN_TRANSIT', 'search' => $search]) }}" 
-               class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all border flex items-center gap-1.5 {{ $statusFilter === 'INTERNATIONAL_IN_TRANSIT' ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm' : 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100' }}">
+               class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 {{ $statusFilter === 'INTERNATIONAL_IN_TRANSIT' ? 'bg-emerald-600 text-white border-emerald-400 shadow-md' : 'bg-slate-800/80 text-emerald-300 border-slate-700 hover:bg-slate-700' }}">
                 <i class="fa-solid fa-anchor"></i>
                 <span>Dalam Pelayaran Samudra</span>
-                <span class="px-1.5 py-0.2 rounded-full text-[10px] {{ $statusFilter === 'INTERNATIONAL_IN_TRANSIT' ? 'bg-emerald-800 text-white' : 'bg-emerald-200 text-emerald-900' }}">{{ $counts['in_transit'] }}</span>
+                <span class="px-1.5 py-0.2 rounded-full text-[10px] {{ $statusFilter === 'INTERNATIONAL_IN_TRANSIT' ? 'bg-emerald-800 text-white' : 'bg-slate-700 text-emerald-300' }}">{{ $counts['in_transit'] }}</span>
             </a>
         </div>
     </div>
 
     <!-- Table of Shipments in Queue -->
-    <div class="bg-white rounded-xl border-2 border-slate-300 shadow-sm overflow-hidden">
-        <div class="px-6 py-4 bg-slate-100 border-b-2 border-slate-300 flex items-center justify-between">
-            <h2 class="text-sm font-black text-slate-800 tracking-wider uppercase flex items-center gap-2">
-                <i class="fa-solid fa-boxes-stacked text-cyan-600"></i>
+    <div class="bg-slate-900/80 backdrop-blur-xl rounded-2xl border-2 border-cyan-500/40 shadow-2xl overflow-hidden">
+        <div class="px-6 py-4 bg-slate-950/70 border-b border-slate-700/80 flex items-center justify-between">
+            <h2 class="text-sm font-black text-cyan-300 tracking-wider uppercase flex items-center gap-2">
+                <i class="fa-solid fa-boxes-stacked text-cyan-400"></i>
                 Daftar Paket Siap Dijemput & Dikirim Armada
             </h2>
-            <span class="text-xs text-slate-500 font-semibold">
+            <span class="text-xs text-slate-300 font-semibold">
                 Menampilkan {{ $shipments->count() }} dari {{ $shipments->total() }} data
             </span>
         </div>
@@ -130,18 +130,18 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="bg-slate-200/90 text-slate-800 text-[11px] font-black uppercase tracking-wider border-b-2 border-slate-300 select-none">
-                        <th class="py-3 px-4 border-r border-slate-300">No. Resi & Pelanggan</th>
-                        <th class="py-3 px-4 border-r border-slate-300">Alamat Jemput & Pelabuhan Terdekat</th>
-                        <th class="py-3 px-4 border-r border-slate-300">Tujuan Akhir & Muatan</th>
-                        <th class="py-3 px-4 border-r border-slate-300 text-center">Status Pembayaran</th>
-                        <th class="py-3 px-4 border-r border-slate-300">Status Operasi</th>
+                    <tr class="bg-slate-950/90 text-cyan-200 text-[11px] font-black uppercase tracking-wider border-b border-slate-700/80 select-none">
+                        <th class="py-3 px-4 border-r border-slate-700/60">No. Resi & Pelanggan</th>
+                        <th class="py-3 px-4 border-r border-slate-700/60">Alamat Jemput & Pelabuhan Terdekat</th>
+                        <th class="py-3 px-4 border-r border-slate-700/60">Tujuan Akhir & Muatan</th>
+                        <th class="py-3 px-4 border-r border-slate-700/60 text-center">Status Pembayaran</th>
+                        <th class="py-3 px-4 border-r border-slate-700/60">Status Operasi</th>
                         <th class="py-3 px-4 text-center">Aksi Cepat Operator</th>
                     </tr>
                 </thead>
-                <tbody class="text-xs text-slate-700 divide-y-2 divide-slate-200">
+                <tbody class="text-xs text-slate-100 divide-y divide-slate-800">
                     @forelse ($shipments as $s)
-                        <tr id="shipmentRow_{{ $s->shipment_number }}" class="odd:bg-white even:bg-slate-50/80 hover:bg-cyan-50/70 transition-colors border-b-2 border-slate-200">
+                        <tr id="shipmentRow_{{ $s->shipment_number }}" class="odd:bg-slate-900/60 even:bg-slate-800/40 hover:bg-cyan-950/50 transition-colors border-b border-slate-800/80">
                             <!-- No. Resi & Pelanggan -->
                             <td class="py-3.5 px-4 border-r border-slate-300">
                                 <a href="{{ route('shipments.show', $s->id) }}" class="font-extrabold text-cyan-700 hover:text-cyan-800 font-mono text-xs flex items-center gap-1">
