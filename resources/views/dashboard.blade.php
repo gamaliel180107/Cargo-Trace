@@ -2,35 +2,141 @@
 
 @section('content')
 <div class="space-y-6">
-    <!-- Header Banner Block with distinct border & line -->
-    <div class="bg-white p-5 rounded-xl border-2 border-slate-300 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-3 border-b-2 border-cyan-500">
-            <div>
-                <h1 class="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                    <i class="fa-solid fa-chart-line text-cyan-600"></i>
-                    <span>{{ __('cargo.dashboard_title') }}</span>
-                </h1>
-                <p class="text-xs text-slate-600 mt-1 font-medium">
-                    {{ __('cargo.dashboard_subtitle') }}
-                </p>
+    <!-- Hero Showcase Header Banner with Global Maritime & Overland Fleet Theme -->
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-[#0a192f] to-[#042848] border-2 border-cyan-500/40 shadow-2xl text-white">
+        <!-- World Map & Grid Vector SVG Overlay -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none mix-blend-screen">
+            <svg class="w-full h-full object-cover" viewBox="0 0 1000 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Lat/Long Grid Lines -->
+                <defs>
+                    <pattern id="grid-pattern" width="80" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 80 0 L 0 0 0 40" fill="none" stroke="#38bdf8" stroke-width="0.5" stroke-opacity="0.3" stroke-dasharray="2 3"/>
+                    </pattern>
+                    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.1"/>
+                        <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.8"/>
+                        <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.1"/>
+                    </linearGradient>
+                </defs>
+                <rect width="1000" height="360" fill="url(#grid-pattern)" />
+                
+                <!-- Stylized World Continents Outlines -->
+                <!-- Eurasia / Southeast Asia -->
+                <path d="M420,70 Q480,50 560,65 Q620,80 690,75 Q780,70 820,110 Q850,140 820,170 Q760,165 720,195 Q680,225 660,260 Q640,290 620,270 Q600,240 570,220 Q540,210 510,180 Q470,160 440,170 Q410,150 420,110 Z" fill="#0284c7" fill-opacity="0.15" stroke="#38bdf8" stroke-width="1"/>
+                <!-- Indonesian Archipelago & Australia -->
+                <path d="M680,240 Q710,235 730,245 M740,250 Q780,255 810,270 M830,280 Q870,290 850,330 Q800,350 780,310 Z" fill="#0284c7" fill-opacity="0.2" stroke="#00f2fe" stroke-width="1.2"/>
+                <!-- Africa & Middle East -->
+                <path d="M360,110 Q420,105 450,140 Q460,190 430,240 Q400,290 380,320 Q350,290 340,230 Q330,170 360,110 Z" fill="#0284c7" fill-opacity="0.15" stroke="#38bdf8" stroke-width="1"/>
+                <!-- Europe -->
+                <path d="M340,50 Q390,45 430,70 Q410,110 370,115 Q330,100 340,50 Z" fill="#0284c7" fill-opacity="0.15" stroke="#38bdf8" stroke-width="1"/>
+
+                <!-- Glowing Shipping Arteries / Arcs (SE-Asia -> Europe Corridor) -->
+                <path d="M720,245 C640,230 520,210 440,160 C380,120 360,90 350,75" fill="none" stroke="url(#glowGrad)" stroke-width="3" stroke-dasharray="6 4" class="animate-pulse"/>
+                <path d="M680,250 C620,270 540,260 480,230" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="4 4"/>
+                
+                <!-- Global Port Hotspot Coordinates Pulse -->
+                <circle cx="720" cy="245" r="5" fill="#22c55e" />
+                <circle cx="720" cy="245" r="11" fill="none" stroke="#22c55e" stroke-width="1" opacity="0.6"/>
+                <circle cx="440" cy="160" r="4" fill="#38bdf8" />
+                <circle cx="350" cy="75" r="5" fill="#f59e0b" />
+            </svg>
+        </div>
+
+        <!-- Ambient Glow Circles -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Main Banner Content -->
+        <div class="relative z-10 p-6 sm:p-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 pb-6 border-b border-cyan-500/20">
+                <!-- Left Title & Branding -->
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-[11px] font-bold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        <i class="fa-solid fa-globe text-xs"></i>
+                        <span>{{ __('cargo.app_badge_corridor') }} &bull; Live Telemetry</span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white flex flex-wrap items-center gap-3">
+                        <span>{{ __('cargo.dashboard_title') }}</span>
+                    </h1>
+
+                    <p class="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
+                        @if (auth()->check() && auth()->user()->isCustomer())
+                            Selamat datang di dasbor pelacakan kargo Anda. Pantau armada penjemputan darat dan kapal kontainer laut lintas negara secara terpadu.
+                        @elseif (auth()->check() && auth()->user()->isOperator())
+                            Pusat Komando Operasional Logistik: Manajemen penjemputan armada darat, jadwal sandar pelabuhan, dan pemantauan cuaca maritim waktu-nyata.
+                        @else
+                            Pusat Intelijen & Kendali Logistik Global: Pelacakan terpadu rantai pasok maritim & darat Asia Tenggara menuju Eropa.
+                        @endif
+                    </p>
+                </div>
+
+                <!-- Right Action Buttons -->
+                <div class="flex flex-wrap items-center gap-3">
+                    @if (auth()->check() && auth()->user()->isCustomer())
+                        <a href="{{ route('pickup.create') }}" class="group inline-flex items-center space-x-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-xs px-5 py-3 rounded-xl shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 border border-cyan-300/30">
+                            <i class="fa-solid fa-truck-ramp-box text-white text-sm group-hover:scale-110 transition-transform"></i>
+                            <span>{{ __('cargo.nav_pickup') }} (Rp 1.500/km)</span>
+                        </a>
+                    @endif
+
+                    @if (!auth()->user()->isCustomer())
+                        <a href="{{ route('operator.queue') }}" class="group inline-flex items-center space-x-2.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs px-4 py-3 rounded-xl shadow-lg shadow-amber-500/20 transition-all transform hover:-translate-y-0.5 border border-amber-300">
+                            <i class="fa-solid fa-truck-fast text-slate-950 text-sm group-hover:scale-110 transition-transform"></i>
+                            <span>{{ __('cargo.nav_operator_queue') }}</span>
+                        </a>
+                        <a href="{{ route('shipments.create') }}" class="group inline-flex items-center space-x-2.5 bg-cyan-600/80 hover:bg-cyan-500 text-white font-bold text-xs px-4 py-3 rounded-xl shadow-lg shadow-cyan-900/40 transition-all transform hover:-translate-y-0.5 border border-cyan-400/30 backdrop-blur-sm">
+                            <i class="fa-solid fa-plus text-white text-xs group-hover:rotate-90 transition-transform"></i>
+                            <span>{{ __('cargo.new_shipment') }}</span>
+                        </a>
+                    @endif
+                </div>
             </div>
-            <div class="flex items-center gap-2">
-                @if (auth()->check() && auth()->user()->isCustomer())
-                    <a href="{{ route('pickup.create') }}" class="inline-flex items-center space-x-2 bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs px-4 py-2.5 rounded-lg shadow-sm transition-colors border border-cyan-700">
-                        <i class="fa-solid fa-truck-ramp-box"></i>
-                        <span>{{ __('cargo.nav_pickup') }} (Rp 1.500/km)</span>
-                    </a>
-                @endif
-                @if (!auth()->user()->isCustomer())
-                    <a href="{{ route('operator.queue') }}" class="inline-flex items-center space-x-2 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs px-4 py-2.5 rounded-lg shadow-sm transition-colors border border-amber-600">
-                        <i class="fa-solid fa-truck-fast"></i>
-                        <span>{{ __('cargo.nav_operator_queue') }}</span>
-                    </a>
-                    <a href="{{ route('shipments.create') }}" class="inline-flex items-center space-x-2 bg-marine-600 hover:bg-marine-700 text-white font-bold text-xs px-4 py-2.5 rounded-lg shadow-sm transition-colors border border-marine-700">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>{{ __('cargo.new_shipment') }}</span>
-                    </a>
-                @endif
+
+            <!-- Global Logistics Visual Showcase Strip (Ship & Truck Vehicles) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5">
+                <!-- Card 1: Kapal Kargo Samudra -->
+                <div class="flex items-center gap-3.5 p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
+                    <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white text-lg shadow-md shrink-0">
+                        <i class="fa-solid fa-ship"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">Armada Samudra Global</div>
+                        <div class="text-xs font-semibold text-slate-200 mt-0.5">Kapal Kontainer Internasional</div>
+                        <div class="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Navigasi Koridor Selat Malaka & Suez
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Mobil Kurir & Truk Penjemput -->
+                <div class="flex items-center gap-3.5 p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
+                    <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-slate-950 text-lg shadow-md shrink-0">
+                        <i class="fa-solid fa-truck-moving"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Armada Mobil & Truk</div>
+                        <div class="text-xs font-semibold text-slate-200 mt-0.5">Penjemputan Door-to-Port</div>
+                        <div class="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Radius Jemput 500 km Aktif
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Jaringan Rute Global & Pelabuhan Hub -->
+                <div class="flex items-center gap-3.5 p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
+                    <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-lg shadow-md shrink-0">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Jalur Terkoneksi Multi-Hub</div>
+                        <div class="text-xs font-semibold text-slate-200 mt-0.5">10 Negara ASEAN &bull; Hub Eropa</div>
+                        <div class="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Integrasi Satelit & Cuaca Realtime
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
