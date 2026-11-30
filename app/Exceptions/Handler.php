@@ -10,6 +10,7 @@ use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Illuminate\Session\TokenMismatchException;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -32,6 +33,18 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $e)
     {
+        // Handle CSRF Token Mismatch (419 Page Expired) gracefully on web pages
+        if ($e instanceof TokenMismatchException) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Sesi Anda telah kedaluwarsa. Silakan refresh halaman dan coba kembali.'
+                ], 419);
+            }
+
+            return redirect()->route('login')
+                ->with('error', 'Sesi Anda telah berakhir karena halaman terbuka terlalu lama. Silakan login kembali.');
+        }
         if ($request->is('api/*') || $request->expectsJson()) {
             if ($e instanceof ValidationException) {
                 return response()->json([
