@@ -20,6 +20,11 @@ Route::get('/', function () {
     return auth()->check() ? redirect()->route('dashboard') : redirect()->route('login');
 });
 
+// Alias /home ke dashboard
+Route::get('/home', function () {
+    return auth()->check() ? redirect()->route('dashboard') : redirect()->route('login');
+})->name('home');
+
 // Database Setup / Migration Helper for Vercel Serverless
 Route::get('/setup-db', function () {
     try {
