@@ -368,4 +368,54 @@ class ShipmentWebController extends Controller
             return back()->with('error', $e->getMessage());
         }
     }
+
+    /**
+     * Cancel an active shipment.
+     * Allowed for:
+     * - The customer who owns the shipment (if not yet delivered or cancelled)
+     * - Logistics operators and administrators
+     */
+    public function cancel(Request $request, int|string $id): RedirectResponse
+    {
+        $user = Auth::user();
+        $shipment = Shipment::findOrFail($id);
+
+        // Authorization check: Customer can only cancel their own shipment, staff can cancel any
+        if ($user->isCustomer() && $shipment->customer_id !== $user->id) {
+            abort(403, 'Anda tidak memiliki hak untuk membatalkan pengiriman ini.');
+        }
+
+        // Cannot cancel if already in terminal state
+        if ($shipment->isTerminal()) {
+            return back()->with('error', 'Pengiriman yang sudah Terkirim (Delivered) atau sudah Dibatalkan tidak dapat diubah lagi.');
+        }
+
+        $reason = $request->input('cancel_reason', 'Dibatalkan atas permintaan pengguna.');
+
+        try {
+            $this->shipmentService->transitionStatus(
+                shipment: $shipment,
+                newStatus: Shipment::STATUS_CANCELLED,
+                context: [
+                    'description' => "Pengiriman dibatalkan. Alasan: {$reason}",
+                    'delay_reason' => $reason,
+                ],
+                userId: $user->id,
+                ipAddress: $request->ip()
+            );
+
+            // Notify customer if cancelled by staff, or staff if cancelled by customer
+            \App\Models\Notification::create([
+                'user_id' => $shipment->customer_id,
+                'shipment_id' => $shipment->id,
+                'title' => "❌ Pengiriman #{$shipment->shipment_number} Dibatalkan",
+                'message' => "Pengiriman kargo Anda telah resmi dibatalkan. Keterangan: {$reason}",
+                'is_read' => false,
+            ]);
+
+            return back()->with('success', "Pengiriman #{$shipment->shipment_number} berhasil dibatalkan.");
+        } catch (Throwable $e) {
+            return back()->with('error', 'Gagal membatalkan pengiriman: ' . $e->getMessage());
+        }
+    }
 }

@@ -70,6 +70,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/shipments/create', [ShipmentWebController::class, 'create'])->name('shipments.create');
     Route::post('/shipments', [ShipmentWebController::class, 'store'])->name('shipments.store');
     Route::get('/shipments/{id}', [ShipmentWebController::class, 'show'])->name('shipments.show');
+    Route::post('/shipments/{id}/cancel', [ShipmentWebController::class, 'cancel'])->name('shipments.cancel');
     Route::get('/tracking', [TrackingWebController::class, 'index'])->name('tracking.index');
 
     // Customer Pickup & Multi-Phase Shipping Flow

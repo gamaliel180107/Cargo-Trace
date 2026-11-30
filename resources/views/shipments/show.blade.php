@@ -44,8 +44,17 @@
                 </div>
             </div>
 
-            <!-- Back to list & Payment shortcut -->
+            <!-- Back to list, Payment shortcut & Cancel button -->
             <div class="flex items-center gap-2">
+                @if (!$shipment->isTerminal() && (auth()->check() && (auth()->id() === $shipment->customer_id || auth()->user()->isOperator() || auth()->user()->isAdmin())))
+                    <form method="POST" action="{{ route('shipments.cancel', $shipment->id) }}" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan pengiriman #{{ $shipment->shipment_number }}? Tindakan ini bersifat permanen.');">
+                        @csrf
+                        <button type="submit" class="inline-flex items-center space-x-1.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition-colors border border-rose-700">
+                            <i class="fa-solid fa-ban"></i>
+                            <span>Batal Pengiriman</span>
+                        </button>
+                    </form>
+                @endif
                 @if ($shipment->phase1_cost > 0)
                     <a href="{{ route('pickup.payment', $shipment->id) }}" class="inline-flex items-center space-x-1.5 bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition-colors border border-cyan-700">
                         <i class="fa-solid fa-receipt"></i>

@@ -268,6 +268,17 @@
                                         <span>{{ __('cargo.detail') }}</span>
                                         <i class="fa-solid fa-chevron-right text-[10px] text-slate-500"></i>
                                     </a>
+
+                                    {{-- Tombol Batal Pengiriman (Untuk Customer pemilik paket atau Operator/Admin) --}}
+                                    @if (!$shipment->isTerminal() && (auth()->check() && (auth()->id() === $shipment->customer_id || auth()->user()->isOperator() || auth()->user()->isAdmin())))
+                                        <form method="POST" action="{{ route('shipments.cancel', $shipment->id) }}" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan pengiriman #{{ $shipment->shipment_number }}? Tindakan ini tidak dapat dibatalkan.');" class="inline">
+                                            @csrf
+                                            <button type="submit" class="inline-flex items-center gap-1 bg-rose-50 hover:bg-rose-100 text-rose-700 hover:text-rose-800 border border-rose-300 px-2.5 py-1 rounded-md text-xs font-bold transition-all shadow-2xs" title="Batalkan Pengiriman Kargo Ini">
+                                                <i class="fa-solid fa-ban text-[10px]"></i>
+                                                <span>Batal</span>
+                                            </button>
+                                        </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>
