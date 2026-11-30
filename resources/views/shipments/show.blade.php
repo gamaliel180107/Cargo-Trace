@@ -440,17 +440,17 @@
                             @csrf
                             <div class="grid grid-cols-2 gap-1.5">
                                 <select name="exception_type" required class="bg-slate-900 border border-slate-700 text-white rounded p-1.5 text-xs">
-                                    <option value="CUSTOMS_HOLD">Customs Hold</option>
-                                    <option value="WEATHER_DELAY">Weather Delay</option>
-                                    <option value="PORT_CONGESTION">Port Congestion</option>
-                                    <option value="DOCUMENTATION_ISSUE">Doc Issue</option>
-                                    <option value="DAMAGED">Damaged</option>
-                                    <option value="MISROUTED">Misrouted</option>
+                                    <option value="WEATHER_DELAY">⛈️ Cuaca Buruk (Badai/Gelombang)</option>
+                                    <option value="CUSTOMS_HOLD">🛃 Tertahan di Bea Cukai</option>
+                                    <option value="PORT_CONGESTION">⚓ Pelabuhan Macet / Antre Sandar</option>
+                                    <option value="DOCUMENTATION_ISSUE">📄 Masalah Dokumen / Surat Izin</option>
+                                    <option value="DAMAGED">📦 Paket / Kemasan Rusak</option>
+                                    <option value="MISROUTED">🧭 Salah Arah Rute Pengiriman</option>
                                 </select>
                                 <select name="severity" required class="bg-slate-900 border border-slate-700 text-white rounded p-1.5 text-xs">
-                                    <option value="LOW">LOW</option>
-                                    <option value="MEDIUM" selected>MEDIUM</option>
-                                    <option value="HIGH">HIGH</option>
+                                    <option value="LOW">Tingkat Rendah (Ringan)</option>
+                                    <option value="MEDIUM" selected>Tingkat Sedang</option>
+                                    <option value="HIGH">Tingkat Tinggi (Kritis)</option>
                                 </select>
                             </div>
                             <input type="text" name="description" required placeholder="{{ __('cargo.ops_notes_ph') }}" class="w-full bg-slate-900 border border-slate-700 text-white rounded p-1.5 text-xs">
@@ -478,11 +478,26 @@
                         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-slate-200/80">
                             <div class="flex items-center space-x-2">
                                 <span class="px-2.5 py-0.5 rounded text-[10px] font-bold {{ $exc->status === 'RESOLVED' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-rose-100 text-rose-800 border border-rose-300' }}">
-                                    {{ $exc->status }}
+                                    {{ $exc->status === 'RESOLVED' ? 'SUDAH DISELESAIKAN' : 'KENDALA AKTIF' }}
                                 </span>
-                                <span class="font-bold text-slate-900">{{ $exc->exception_type }}</span>
+                                @php
+                                    $excTypeLabels = [
+                                        'WEATHER_DELAY' => '⛈️ Cuaca Buruk (Badai/Gelombang)',
+                                        'CUSTOMS_HOLD' => '🛃 Tertahan di Bea Cukai',
+                                        'PORT_CONGESTION' => '⚓ Pelabuhan Macet / Antre Sandar',
+                                        'DOCUMENTATION_ISSUE' => '📄 Masalah Dokumen / Perizinan',
+                                        'DAMAGED' => '📦 Paket / Muatan Rusak',
+                                        'MISROUTED' => '🧭 Salah Jalur / Rute',
+                                    ];
+                                    $severityLabels = [
+                                        'LOW' => 'Ringan',
+                                        'MEDIUM' => 'Sedang',
+                                        'HIGH' => 'Tinggi / Kritis',
+                                    ];
+                                @endphp
+                                <span class="font-bold text-slate-900">{{ $excTypeLabels[$exc->exception_type] ?? $exc->exception_type }}</span>
                                 <span class="text-slate-400">&bull;</span>
-                                <span class="font-semibold text-rose-700">{{ __('cargo.col_severity') }} {{ $exc->severity }}</span>
+                                <span class="font-semibold text-rose-700">{{ __('cargo.col_severity') }} {{ $severityLabels[$exc->severity] ?? $exc->severity }}</span>
                             </div>
                             <div class="text-[11px] text-slate-500 font-medium">
                                 {{ __('cargo.col_detected') }} {{ $exc->detected_at?->format('d M Y H:i') }}
