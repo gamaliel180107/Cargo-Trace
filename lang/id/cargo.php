@@ -65,7 +65,7 @@ return [
 
     // ── Kolom Tabel ──────────────────────────────────────────────────────────
     'col_shipment_no'   => 'No. Resi',
-    'col_customer'      => 'Pelanggan',
+    'col_customer'      => 'Nama Pengirim / Pelanggan',
     'col_route'         => 'Rute (Asal → Tujuan)',
     'col_carrier'       => 'Maskapai Angkut',
     'col_cargo_weight'  => 'Muatan / Berat',

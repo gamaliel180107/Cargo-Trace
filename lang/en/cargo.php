@@ -65,7 +65,7 @@ return [
 
     // ── Table Columns ────────────────────────────────────────────────────────
     'col_shipment_no'   => 'Shipment #',
-    'col_customer'      => 'Customer',
+    'col_customer'      => 'Sender / Customer',
     'col_route'         => 'Route (Origin → Destination)',
     'col_carrier'       => 'Carrier',
     'col_cargo_weight'  => 'Cargo / Weight',

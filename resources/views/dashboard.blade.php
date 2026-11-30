@@ -106,7 +106,20 @@
                                 </a>
                             </td>
                             <td class="py-3 px-4 font-semibold text-slate-900 border-r border-slate-200">
-                                <div class="font-bold text-slate-900">{{ $shipment->customer?->name }}</div>
+                                <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-user-tag text-cyan-600 text-xs"></i>
+                                    <span>{{ $shipment->sender_name ?: ($shipment->customer?->name ?? '-') }}</span>
+                                </div>
+                                @if ($shipment->sender_name && $shipment->customer?->name && $shipment->sender_name !== $shipment->customer->name)
+                                    <div class="text-[10px] text-slate-500 font-medium mt-0.5">
+                                        Akun: {{ $shipment->customer->name }}
+                                    </div>
+                                @endif
+                                @if ($shipment->sender_city)
+                                    <div class="text-[10px] text-slate-400 font-medium">
+                                        <i class="fa-solid fa-location-dot text-[9px] mr-0.5"></i>{{ $shipment->sender_city }}
+                                    </div>
+                                @endif
                             </td>
                             <td class="py-3 px-4 border-r border-slate-200">
                                 <div class="flex items-center space-x-1.5 font-bold">
