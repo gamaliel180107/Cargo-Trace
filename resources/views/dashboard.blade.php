@@ -2,35 +2,75 @@
 
 @section('content')
 <div class="space-y-6">
-    <!-- Header Banner Block with distinct border & line -->
-    <div class="bg-white p-5 rounded-xl border-2 border-slate-300 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-3 border-b-2 border-cyan-500">
-            <div>
-                <h1 class="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                    <i class="fa-solid fa-chart-line text-cyan-600"></i>
-                    <span>{{ __('cargo.dashboard_title') }}</span>
-                </h1>
-                <p class="text-xs text-slate-600 mt-1 font-medium">
-                    {{ __('cargo.dashboard_subtitle') }}
-                </p>
+    <!-- Header Banner Block with Animated Neon Global Hologram Theme -->
+    <div class="relative overflow-hidden bg-gradient-to-r from-slate-950 via-[#030d1d] to-[#041933] p-6 sm:p-7 rounded-2xl border-2 border-cyan-500/50 shadow-2xl text-white">
+        <!-- Animated Rotating Glowing 3D Globe Visual -->
+        <div class="absolute -right-10 -bottom-16 sm:-right-6 sm:-bottom-20 w-64 h-64 sm:w-80 sm:h-80 pointer-events-none select-none opacity-85 mix-blend-screen z-0">
+            <!-- Ambient Backlight Pulse -->
+            <div class="absolute inset-0 rounded-full bg-cyan-500/20 blur-2xl animate-pulse"></div>
+            <div class="absolute inset-4 rounded-full bg-amber-500/20 blur-xl"></div>
+            <!-- Rotating Holographic Neon Globe Image -->
+            <img src="{{ asset('images/neon-globe.jpg') }}" alt="Global Logistics Network" 
+                 class="w-full h-full object-contain rounded-full shadow-inner animate-[spin_32s_linear_infinite] drop-shadow-[0_0_35px_rgba(34,211,238,0.7)]" />
+        </div>
+
+        <!-- Subtle Tech Grid Line Overlay -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:24px_24px]"></div>
+
+        <!-- Foreground Content (High Contrast & Clear Readability) -->
+        <div class="relative z-10">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 pb-4 border-b border-cyan-500/30">
+                <div class="max-w-xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-[11px] font-bold tracking-wide uppercase mb-2 backdrop-blur-md">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        <i class="fa-solid fa-earth-americas text-xs text-amber-400"></i>
+                        <span>Global Cargo Telemetry &bull; Realtime</span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-2.5 drop-shadow-md">
+                        <i class="fa-solid fa-chart-line text-cyan-400"></i>
+                        <span>{{ __('cargo.dashboard_title') }}</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-200 mt-1.5 font-medium leading-relaxed drop-shadow">
+                        {{ __('cargo.dashboard_subtitle') }}
+                    </p>
+                </div>
+
+                <!-- Action Buttons with High-Contrast Glassmorphism -->
+                <div class="flex flex-wrap items-center gap-3">
+                    @if (auth()->check() && auth()->user()->isCustomer())
+                        <a href="{{ route('pickup.create') }}" class="inline-flex items-center space-x-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow-lg shadow-cyan-500/30 transition-all transform hover:-translate-y-0.5 border border-cyan-300/40">
+                            <i class="fa-solid fa-truck-ramp-box"></i>
+                            <span>{{ __('cargo.nav_pickup') }} (Rp 1.500/km)</span>
+                        </a>
+                    @endif
+                    @if (!auth()->user()->isCustomer())
+                        <a href="{{ route('operator.queue') }}" class="inline-flex items-center space-x-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-lg shadow-amber-400/25 transition-all transform hover:-translate-y-0.5 border border-amber-300">
+                            <i class="fa-solid fa-truck-fast"></i>
+                            <span>{{ __('cargo.nav_operator_queue') }}</span>
+                        </a>
+                        <a href="{{ route('shipments.create') }}" class="inline-flex items-center space-x-2 bg-cyan-600 hover:bg-cyan-500 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow-lg shadow-cyan-600/30 transition-all transform hover:-translate-y-0.5 border border-cyan-400/40 backdrop-blur-md">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>{{ __('cargo.new_shipment') }}</span>
+                        </a>
+                    @endif
+                </div>
             </div>
-            <div class="flex items-center gap-2">
-                @if (auth()->check() && auth()->user()->isCustomer())
-                    <a href="{{ route('pickup.create') }}" class="inline-flex items-center space-x-2 bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs px-4 py-2.5 rounded-lg shadow-sm transition-colors border border-cyan-700">
-                        <i class="fa-solid fa-truck-ramp-box"></i>
-                        <span>{{ __('cargo.nav_pickup') }} (Rp 1.500/km)</span>
-                    </a>
-                @endif
-                @if (!auth()->user()->isCustomer())
-                    <a href="{{ route('operator.queue') }}" class="inline-flex items-center space-x-2 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs px-4 py-2.5 rounded-lg shadow-sm transition-colors border border-amber-600">
-                        <i class="fa-solid fa-truck-fast"></i>
-                        <span>{{ __('cargo.nav_operator_queue') }}</span>
-                    </a>
-                    <a href="{{ route('shipments.create') }}" class="inline-flex items-center space-x-2 bg-marine-600 hover:bg-marine-700 text-white font-bold text-xs px-4 py-2.5 rounded-lg shadow-sm transition-colors border border-marine-700">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>{{ __('cargo.new_shipment') }}</span>
-                    </a>
-                @endif
+
+            <!-- Quick Live Metric Badges (Ship, Truck, & Global Route) -->
+            <div class="flex flex-wrap items-center gap-3 pt-3.5 text-xs text-slate-300 font-semibold">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700/80 backdrop-blur-md">
+                    <i class="fa-solid fa-ship text-cyan-400 text-sm"></i>
+                    <span>Jalur Maritim Samudra</span>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700/80 backdrop-blur-md">
+                    <i class="fa-solid fa-truck-moving text-amber-400 text-sm"></i>
+                    <span>Armada Penjemputan Darat</span>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700/80 backdrop-blur-md">
+                    <i class="fa-solid fa-satellite text-emerald-400 text-sm"></i>
+                    <span>Orbit & Navigasi Terhubung</span>
+                </div>
             </div>
         </div>
     </div>
