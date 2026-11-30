@@ -704,10 +704,72 @@
             hubPin: null,
             destPin: null,
             stormMarker: null,
+            shelterPin: null,
             checkpointPins: []
         },
-        routePoints: []
+        routePoints: [],
+        hubIndex: 2,
+        weatherSafePort: null // Pelabuhan transit darurat jika kapal terjebak badai
     };
+
+    /**
+     * Membangun jalur darat realistis mengikuti koridor Jalan Raya Lintas / Jalan Tol
+     * Menghindari mobil memotong pegunungan atau garis lurus tak beraturan
+     */
+    function buildRealisticLandRoute(senderCity, senderCoord, hubName, hubCoord) {
+        const waypoints = [];
+        const sc = (senderCity || '').toLowerCase();
+        const hn = (hubName || '').toLowerCase();
+
+        if (sc.includes('banda aceh') && hn.includes('belawan')) {
+            // Jalur Lintas Timur Sumatera (Jalan Nasional 1 / Tol Sigli - Banda Aceh - Lhokseumawe - Langsa - Binjai - Belawan)
+            waypoints.push({ type: 'land', name: 'Jalan Tol Sigli - Banda Aceh (Seulimeum)', lat: 5.3500, lng: 95.6300, speed: '80 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Pidie / Sigli)', lat: 5.3850, lng: 95.9600, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Bireuen)', lat: 5.2050, lng: 96.7000, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Lhokseumawe)', lat: 5.1800, lng: 97.1400, speed: '60 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Langsa)', lat: 4.4700, lng: 97.9650, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Kuala Simpang - Pangkalan Brandan)', lat: 4.1000, lng: 98.2800, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Tol Binjai - Medan (Gerbang Tol Helvetia)', lat: 3.6500, lng: 98.5800, speed: '80 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Tol Belmera (Akses Langsung Pelabuhan Belawan)', lat: 3.7300, lng: 98.6600, speed: '70 km/h' });
+        } else if (sc.includes('lhokseumawe') && hn.includes('belawan')) {
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Sumatera (Langsa)', lat: 4.4700, lng: 97.9650, speed: '65 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Tol Binjai - Medan', lat: 3.6500, lng: 98.5800, speed: '80 km/h' });
+            waypoints.push({ type: 'land', name: 'Akses Tol Belmera Belawan', lat: 3.7300, lng: 98.6600, speed: '70 km/h' });
+        } else if (sc.includes('medan') && hn.includes('belawan')) {
+            waypoints.push({ type: 'land', name: 'Jalan Lintas Medan - Belawan (Krakatau)', lat: 3.6400, lng: 98.6750, speed: '50 km/h' });
+            waypoints.push({ type: 'land', name: 'Akses Tol Belmera Menuju Dermaga', lat: 3.7300, lng: 98.6600, speed: '70 km/h' });
+        } else if (sc.includes('bandung') && hn.includes('priok')) {
+            // Tol Cipularang - Jakarta Cikampek - Tanjung Priok
+            waypoints.push({ type: 'land', name: 'Gerbang Tol Pasteur (Bandung)', lat: -6.8900, lng: 107.5700, speed: '70 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Tol Cipularang (Purwakarta)', lat: -6.5500, lng: 107.4300, speed: '80 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Tol Jakarta - Cikampek (Bekasi)', lat: -6.2600, lng: 107.0500, speed: '85 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Tol Akses Tanjung Priok (Koja)', lat: -6.1300, lng: 106.9100, speed: '60 km/h' });
+        } else if (sc.includes('semarang') && hn.includes('emas')) {
+            waypoints.push({ type: 'land', name: 'Jalan Arteri Lingkar Utara Semarang', lat: -6.9600, lng: 110.4100, speed: '55 km/h' });
+        } else if (sc.includes('solo') || sc.includes('surakarta')) {
+            if (hn.includes('emas') || hn.includes('semarang')) {
+                waypoints.push({ type: 'land', name: 'Jalan Tol Solo - Semarang (Boyolali)', lat: -7.5200, lng: 110.6000, speed: '80 km/h' });
+                waypoints.push({ type: 'land', name: 'Jalan Tol Semarang Gerbang Tembalang', lat: -7.0500, lng: 110.4300, speed: '75 km/h' });
+            } else {
+                waypoints.push({ type: 'land', name: 'Jalan Tol Trans Jawa (Ngawi - Kertosono)', lat: -7.4500, lng: 111.4500, speed: '85 km/h' });
+                waypoints.push({ type: 'land', name: 'Jalan Tol Surabaya - Mojokerto', lat: -7.3800, lng: 112.5500, speed: '85 km/h' });
+            }
+        } else if (sc.includes('malang') && hn.includes('perak')) {
+            waypoints.push({ type: 'land', name: 'Jalan Tol Pandaan - Malang', lat: -7.7800, lng: 112.7000, speed: '80 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Tol Porong - Sidoarjo', lat: -7.5000, lng: 112.7100, speed: '85 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Tol Surabaya - Gempol / Margomulyo', lat: -7.2600, lng: 112.6800, speed: '70 km/h' });
+        } else {
+            // Jalur darat umum: 2 waypoint jalan arteri/tol realistis
+            const lat1 = Number((senderCoord[0] + (hubCoord[0] - senderCoord[0]) * 0.35).toFixed(4));
+            const lng1 = Number((senderCoord[1] + (hubCoord[1] - senderCoord[1]) * 0.35).toFixed(4));
+            const lat2 = Number((senderCoord[0] + (hubCoord[0] - senderCoord[0]) * 0.75).toFixed(4));
+            const lng2 = Number((senderCoord[1] + (hubCoord[1] - senderCoord[1]) * 0.75).toFixed(4));
+            waypoints.push({ type: 'land', name: 'Jalan Nasional / Akses Logistik Wilayah', lat: lat1, lng: lng1, speed: '60 km/h' });
+            waypoints.push({ type: 'land', name: 'Jalan Tol Menuju Kawasan Pelabuhan', lat: lat2, lng: lng2, speed: '75 km/h' });
+        }
+
+        return waypoints;
+    }
 
     /**
      * Build Dynamic Waypoints based on Tracked Shipment
@@ -761,15 +823,17 @@
             : destName;
 
         // Stage 1: Land Road Points (Customer City -> Local Port Hub)
-        // Midpoint land road waypoint between sender city and port hub
-        const midLandLat = Number((senderCoord[0] + (hubCoord[0] - senderCoord[0]) * 0.5).toFixed(4));
-        const midLandLng = Number((senderCoord[1] + (hubCoord[1] - senderCoord[1]) * 0.5).toFixed(4));
+        // Menelusuri koridor jalan lintas darat & jalan tol realistis (bukan garis lurus potong pulau/gunung)
+        const landWaypoints = buildRealisticLandRoute(senderCity, senderCoord, hubName, hubCoord);
 
         const points = [
-            { type: 'land', name: `Rumah Customer (${senderCity})`, lat: senderCoord[0], lng: senderCoord[1], speed: '45 km/h' },
-            { type: 'land', name: 'Jalan Tol / Akses Logistik Pelabuhan', lat: midLandLat, lng: midLandLng, speed: '60 km/h' },
+            { type: 'land', name: `Rumah Customer (${senderCity})`, lat: senderCoord[0], lng: senderCoord[1], speed: '40 km/h' },
+            ...landWaypoints,
             { type: 'port', name: hubName, lat: hubCoord[0], lng: hubCoord[1], speed: 'Transfer Dermaga Hub' }
         ];
+
+        // Catat index titik pelabuhan hub untuk transisi darat -> laut yang akurat
+        const hubIndex = points.length - 1;
 
         // Stage 2: Maritime Points from hubCoord directly to destCoord
         const isInternational = shipment.is_international;
@@ -904,6 +968,45 @@
     }
 
     /**
+     * Cari Pelabuhan Transit Perlindungan Darurat Terdekat saat Kapal Terjebak Badai di Laut
+     */
+    function findNearestEmergencyPort(currentLat, currentLng) {
+        const emergencyPorts = [
+            { name: 'Pelabuhan Transit Darurat Pulau Batam (Batu Ampar)', city: 'Batam', lat: 1.1578, lng: 103.9961 },
+            { name: 'Pelabuhan Perlindungan Tanjung Pinang (Kepri)', city: 'Tanjung Pinang', lat: 0.9167, lng: 104.4500 },
+            { name: 'Pelabuhan Transit Darurat Belawan (Sumut)', city: 'Medan', lat: 3.7842, lng: 98.6833 },
+            { name: 'Pelabuhan Perlindungan Dumai (Riau)', city: 'Dumai', lat: 1.6667, lng: 101.4500 },
+            { name: 'Pelabuhan Perlindungan Pangkal Balam (Bangka)', city: 'Bangka', lat: -2.1100, lng: 106.1300 },
+            { name: 'Pelabuhan Transit Darurat Tanjung Priok (Jakarta)', city: 'Jakarta', lat: -6.1033, lng: 106.8827 },
+            { name: 'Pelabuhan Perlindungan Tanjung Emas (Semarang)', city: 'Semarang', lat: -6.9536, lng: 110.4208 },
+            { name: 'Pelabuhan Transit Darurat Tanjung Perak (Surabaya)', city: 'Surabaya', lat: -7.1995, lng: 112.7303 },
+            { name: 'Pelabuhan Perlindungan Celukan Bawang (Bali Utara)', city: 'Bali', lat: -8.1900, lng: 114.8500 },
+            { name: 'Pelabuhan Perlindungan Lembar (Lombok)', city: 'Lombok', lat: -8.7200, lng: 116.0700 },
+            { name: 'Pelabuhan Perlindungan Bima (Sumbawa)', city: 'Bima', lat: -8.4500, lng: 118.7200 },
+            { name: 'Pelabuhan Perlindungan Labuan Bajo (Flores Barat)', city: 'Labuan Bajo', lat: -8.4964, lng: 119.8877 },
+            { name: 'Pelabuhan Perlindungan Maumere / L. Say (Flores)', city: 'Maumere', lat: -8.6100, lng: 122.2100 },
+            { name: 'Pelabuhan Perlindungan Kalabahi (Alor)', city: 'Kalabahi', lat: -8.2100, lng: 124.5100 },
+            { name: 'Pelabuhan Perlindungan Soe / Kupang (Tenau)', city: 'Kupang', lat: -10.1800, lng: 123.5300 },
+            { name: 'Pelabuhan Transit Darurat Makassar (Soekarno Hatta)', city: 'Makassar', lat: -5.1213, lng: 119.4116 }
+        ];
+
+        let closest = emergencyPorts[0];
+        let minDist = Infinity;
+
+        emergencyPorts.forEach(port => {
+            const dLat = port.lat - currentLat;
+            const dLng = port.lng - currentLng;
+            const distSq = dLat * dLat + dLng * dLng;
+            if (distSq < minDist) {
+                minDist = distSq;
+                closest = port;
+            }
+        });
+
+        return closest;
+    }
+
+    /**
      * Set Currently Tracked Shipment & Redraw Map / HUD
      */
     function switchTrackedShipment(shipmentNumber) {
@@ -916,6 +1019,8 @@
         journeyState.activeShipment = selected;
         journeyState.hasWeatherObstacle = selected.has_weather_delay || false;
         journeyState.routePoints = buildDynamicRoutePoints(selected);
+        journeyState.hubIndex = journeyState.routePoints.findIndex(p => p.type === 'port');
+        if (journeyState.hubIndex === -1) journeyState.hubIndex = 2;
 
         // Update Header Displays
         const resiEl = document.getElementById('headerResiDisplay');
@@ -1072,14 +1177,16 @@
         if (journeyState.markers.van) journeyState.map.removeLayer(journeyState.markers.van);
         if (journeyState.markers.ship) journeyState.map.removeLayer(journeyState.markers.ship);
         if (journeyState.markers.stormMarker) journeyState.map.removeLayer(journeyState.markers.stormMarker);
+        if (journeyState.markers.shelterPin) journeyState.map.removeLayer(journeyState.markers.shelterPin);
         journeyState.markers.checkpointPins.forEach(p => journeyState.map.removeLayer(p));
         journeyState.markers.checkpointPins = [];
 
         const points = journeyState.routePoints;
-        const landPoints = points.slice(0, 3).map(p => [p.lat, p.lng]);
-        const seaPoints = points.slice(2).map(p => [p.lat, p.lng]);
+        const hubIdx = journeyState.hubIndex || 2;
+        const landPoints = points.slice(0, hubIdx + 1).map(p => [p.lat, p.lng]);
+        const seaPoints = points.slice(hubIdx).map(p => [p.lat, p.lng]);
 
-        // Draw Land Polyline
+        // Draw Land Polyline (Mengikuti koridor jalan raya / jalan tol)
         const lLine = L.polyline(landPoints, {
             color: '#0284c7',
             weight: 6,
@@ -1116,18 +1223,19 @@
             .bindPopup(`<strong>📍 Alamat Customer</strong><br>${points[0].name}`);
 
         // Hub Port Marker
+        const hubPoint = points[hubIdx];
         const hubIcon = L.divIcon({
             html: '<div class="w-8 h-8 rounded-full bg-cyan-600 text-white flex items-center justify-center shadow-xl border-2 border-white text-xs"><i class="fa-solid fa-anchor"></i></div>',
             className: '',
             iconSize: [32, 32],
             iconAnchor: [16, 16]
         });
-        journeyState.markers.hubPin = L.marker([points[2].lat, points[2].lng], { icon: hubIcon })
+        journeyState.markers.hubPin = L.marker([hubPoint.lat, hubPoint.lng], { icon: hubIcon })
             .addTo(journeyState.map)
-            .bindPopup(`<strong>⚓ Pelabuhan Transit</strong><br>${points[2].name}`);
+            .bindPopup(`<strong>⚓ Pelabuhan Transit</strong><br>${hubPoint.name}`);
 
         // Intermediate Sea Checkpoints
-        for (let i = 3; i < points.length - 1; i++) {
+        for (let i = hubIdx + 1; i < points.length - 1; i++) {
             const cp = points[i];
             const cpIcon = L.divIcon({
                 html: `<div class="px-2 py-0.5 rounded-full bg-indigo-700/90 text-white font-extrabold text-[9px] shadow border border-white whitespace-nowrap flex items-center gap-1"><i class="fa-solid fa-compass"></i> ${cp.name}</div>`,
@@ -1167,7 +1275,7 @@
             iconSize: [44, 44],
             iconAnchor: [22, 22]
         });
-        journeyState.markers.ship = L.marker([points[2].lat, points[2].lng], { icon: movingShipIcon }).addTo(journeyState.map);
+        journeyState.markers.ship = L.marker([hubPoint.lat, hubPoint.lng], { icon: movingShipIcon }).addTo(journeyState.map);
 
         // Storm / Weather Obstacle Marker if active
         if (journeyState.hasWeatherObstacle && points.length > 3) {
@@ -1181,7 +1289,21 @@
             });
             journeyState.markers.stormMarker = L.marker([stormPt.lat, stormPt.lng], { icon: stormIcon })
                 .addTo(journeyState.map)
-                .bindPopup(`<strong>⛈️ Peringatan Kendala Cuaca</strong><br>Badai Tropis & Gelombang 4-6M di sekitar ${stormPt.name}. Kecepatan kapal diturunkan.`);
+                .bindPopup(`<strong>⛈️ Peringatan Kendala Cuaca</strong><br>Badai Tropis & Gelombang 4-6M di sekitar ${stormPt.name}. Armada mobil berhenti di tempat aman dan kapal dialihkan transit ke pelabuhan perlindungan terdekat.`);
+
+            // Add Shelter Port Marker if active
+            if (journeyState.weatherSafePort) {
+                const sp = journeyState.weatherSafePort;
+                const shelterIcon = L.divIcon({
+                    html: `<div class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-900 font-black text-[10px] shadow-2xl border-2 border-white flex items-center gap-1.5 animate-bounce"><i class="fa-solid fa-anchor-circle-exclamation"></i> Transit Darurat: ${sp.name}</div>`,
+                    className: '',
+                    iconSize: [140, 24],
+                    iconAnchor: [70, 12]
+                });
+                journeyState.markers.shelterPin = L.marker([sp.lat, sp.lng], { icon: shelterIcon })
+                    .addTo(journeyState.map)
+                    .bindPopup(`<strong>⚓ Pelabuhan Transit Darurat Cuaca</strong><br>${sp.name}<br>Kapal berlindung di sini sampai badai reda.`);
+            }
         }
 
         // Fit map bounds to encompass route comfortably
@@ -1354,8 +1476,8 @@
         const p2 = journeyState.routePoints[idx + 1];
 
         // Interpolated Lat / Lng
-        const curLat = p1.lat + (p2.lat - p1.lat) * ratio;
-        const curLng = p1.lng + (p2.lng - p1.lng) * ratio;
+        let curLat = p1.lat + (p2.lat - p1.lat) * ratio;
+        let curLng = p1.lng + (p2.lng - p1.lng) * ratio;
 
         // Check lifecycle gating:
         // 1. Has Operator dispatched the pickup courier car?
@@ -1370,11 +1492,26 @@
         const isPhase2Paid = journeyState.activeShipment ? Boolean(journeyState.activeShipment.phase2_paid) : false;
         const isStayingAtPort = isIntl && !isPhase2Paid;
 
-        // Progress threshold where car arrives at hub port (end of land phase)
-        const hubArriveProgress = (2 / (totalPoints - 1)) * 100;
+        // Hub index defines exactly when land phase transitions to sea phase
+        const hubIdx = journeyState.hubIndex || 2;
+        const hubArriveProgress = (hubIdx / (totalPoints - 1)) * 100;
+        const isLandPhase = idx < hubIdx;
 
-        // Is it land phase (index < 2) or ocean phase?
-        const isLandPhase = idx < 2;
+        // Bad Weather Emergency Logic:
+        // Mobil: Berhenti di bahu jalan / Rest Area aman karena visibilitas ekstrem / badai lebat
+        // Kapal: Jika cuaca buruk, kapal memutar haluan berlindung dan transit di pelabuhan terdekat
+        const isBadWeather = journeyState.hasWeatherObstacle;
+        let emergencyShelterPort = null;
+
+        if (isBadWeather && !isLandPhase) {
+            emergencyShelterPort = findNearestEmergencyPort(curLat, curLng);
+            journeyState.weatherSafePort = emergencyShelterPort;
+            // Arahkan posisi kapal berlindung ke pelabuhan transit darurat
+            curLat = emergencyShelterPort.lat;
+            curLng = emergencyShelterPort.lng;
+        } else {
+            journeyState.weatherSafePort = null;
+        }
 
         // Effective speed adjusted by courier status, bad weather or waiting payment
         let effectiveSpeed = p1.speed;
@@ -1382,11 +1519,11 @@
             effectiveSpeed = '0 km/h (Menunggu Operator Memberangkatkan Mobil Kurir)';
         } else if (isStayingAtPort && !isLandPhase) {
             effectiveSpeed = '0 Knots (Bersandar di Dermaga Hub - Menunggu Bayar Fase 2)';
-        } else if (journeyState.hasWeatherObstacle) {
+        } else if (isBadWeather) {
             if (isLandPhase) {
-                effectiveSpeed = '25 km/h (Hujan Lebat)';
+                effectiveSpeed = '0 km/h (Armada Mobil Berhenti di Rest Area Aman - Badai Ekstrem)';
             } else {
-                effectiveSpeed = '6 Knots (Gelombang Badai)';
+                effectiveSpeed = `0 Knots (Kapal Berlindung & Transit di ${emergencyShelterPort.name})`;
             }
         }
 
@@ -1400,27 +1537,50 @@
         const hudDesc = document.getElementById('hudCurrentSegmentDesc');
         const hudProgress = document.getElementById('hudProgressBar');
         const hudPhase2Box = document.getElementById('hudPhase2WaitingBox');
+        const hudWeatherBox = document.getElementById('hudWeatherWarningBox');
 
         if (hudProgress) hudProgress.style.width = journeyState.progress + '%';
 
-        if (isLandPhase) {
-            if (isCarWaitingDispatch) {
-                if (hudTitle) hudTitle.innerText = "Tahap 1: Menunggu Mobil Diberangkatkan Operator";
-                if (hudDesc) hudDesc.innerText = `Armada mobil kurir standby di pangkalan / lokasi penjemputan (${p1.name}). Operator belum memberangkatkan kurir.`;
+        if (isBadWeather) {
+            if (isLandPhase) {
+                if (hudTitle) hudTitle.innerText = "⛔ KENDALA CUACA BURUK: Mobil Kurir Berhenti Sementara";
+                if (hudDesc) hudDesc.innerText = `Armada mobil menepi di Rest Area / kantung parkir logistik terdekat (${p1.name}). Perjalanan otomatis dilanjutkan saat cuaca membaik.`;
             } else {
-                if (hudTitle) hudTitle.innerText = "Tahap 1: Armada Mobil Kurir Menjemput Kargo";
-                if (hudDesc) hudDesc.innerText = `Menuju: ${p2.name} (${effectiveSpeed})`;
+                if (hudTitle) hudTitle.innerText = "⚓ KENDALA CUACA BURUK: Kapal Transit ke Pelabuhan Darurat";
+                if (hudDesc) hudDesc.innerText = `Gelombang badai ekstrem di rute utama. Kapal memutar haluan & berlindung di ${emergencyShelterPort.name}. Pelayaran otomatis dilanjutkan ke tujuan saat badai reda.`;
             }
-            if (hudPhase2Box) hudPhase2Box.classList.add('hidden');
+            if (hudWeatherBox) {
+                hudWeatherBox.classList.remove('hidden');
+                hudWeatherBox.innerHTML = `
+                    <i class="fa-solid fa-triangle-exclamation text-amber-400 text-sm mt-0.5 animate-bounce"></i>
+                    <div>
+                        <strong class="font-extrabold text-white block">⚠️ STATUS KENDALA CUACA BURUK (AKTIF KE CUSTOMER, OPERATOR & ADMIN)</strong>
+                        <span>${isLandPhase ? 'Mobil kurir berhenti di shelter aman demi keselamatan paket.' : `Kapal kargo dialihkan transit berlindung di <strong>${emergencyShelterPort.name}</strong>. Keterangan status telah dikirim ke Dasbor Customer, Operator, dan Admin.`}</span>
+                    </div>
+                `;
+            }
         } else {
-            if (isStayingAtPort) {
-                if (hudTitle) hudTitle.innerText = "Tahap 1 Selesai: Kargo Tiba di Pelabuhan Hub Transit";
-                if (hudDesc) hudDesc.innerText = `Posisi: ${journeyState.routePoints[2].name} • Kapal Kargo Siap & Bersandar (Menunggu Pelunasan Fase 2)`;
-                if (hudPhase2Box) hudPhase2Box.classList.remove('hidden');
-            } else {
-                if (hudTitle) hudTitle.innerText = "Tahap 2: Kapal Kargo Berlayar Melintasi Samudra";
-                if (hudDesc) hudDesc.innerText = `Posisi: ${p1.name} → ${p2.name} (${effectiveSpeed})`;
+            if (hudWeatherBox) hudWeatherBox.classList.add('hidden');
+
+            if (isLandPhase) {
+                if (isCarWaitingDispatch) {
+                    if (hudTitle) hudTitle.innerText = "Tahap 1: Menunggu Mobil Diberangkatkan Operator";
+                    if (hudDesc) hudDesc.innerText = `Armada mobil kurir standby di pangkalan / lokasi penjemputan (${p1.name}). Operator belum memberangkatkan kurir.`;
+                } else {
+                    if (hudTitle) hudTitle.innerText = "Tahap 1: Armada Mobil Kurir Menjemput Kargo";
+                    if (hudDesc) hudDesc.innerText = `Menuju: ${p2.name} (${effectiveSpeed})`;
+                }
                 if (hudPhase2Box) hudPhase2Box.classList.add('hidden');
+            } else {
+                if (isStayingAtPort) {
+                    if (hudTitle) hudTitle.innerText = "Tahap 1 Selesai: Kargo Tiba di Pelabuhan Hub Transit";
+                    if (hudDesc) hudDesc.innerText = `Posisi: ${journeyState.routePoints[hubIdx].name} • Kapal Kargo Siap & Bersandar (Menunggu Pelunasan Fase 2)`;
+                    if (hudPhase2Box) hudPhase2Box.classList.remove('hidden');
+                } else {
+                    if (hudTitle) hudTitle.innerText = "Tahap 2: Kapal Kargo Berlayar Melintasi Samudra";
+                    if (hudDesc) hudDesc.innerText = `Posisi: ${p1.name} → ${p2.name} (${effectiveSpeed})`;
+                    if (hudPhase2Box) hudPhase2Box.classList.add('hidden');
+                }
             }
         }
 
@@ -1445,12 +1605,12 @@
 
                 if (isStayingAtPort) {
                     // Ship stays docked at Hub Port!
-                    const hubPoint = journeyState.routePoints[2];
+                    const hubPoint = journeyState.routePoints[hubIdx];
                     if (journeyState.markers.ship) journeyState.markers.ship.setLatLng([hubPoint.lat, hubPoint.lng]);
                     const shipRotator = document.getElementById('shipIconRotator');
                     if (shipRotator) shipRotator.style.transform = `rotate(0deg)`;
                 } else {
-                    // Ship sails along waypoints
+                    // Ship sails along waypoints (or docked at emergency shelter port)
                     if (journeyState.markers.ship) journeyState.markers.ship.setLatLng([curLat, curLng]);
 
                     // Calculate heading angle to steer ship
@@ -1459,7 +1619,7 @@
                     const angleDeg = Math.round((Math.atan2(dLng, dLat) * 180 / Math.PI + 360) % 360);
                     const shipRotator = document.getElementById('shipIconRotator');
                     if (shipRotator) {
-                        shipRotator.style.transform = `rotate(${angleDeg}deg)`;
+                        shipRotator.style.transform = isBadWeather ? `rotate(0deg)` : `rotate(${angleDeg}deg)`;
                     }
                 }
             }
@@ -1537,9 +1697,19 @@
                 return;
             }
 
+            // When Bad Weather is active:
+            // Mobil berhenti di shelter pinggir jalan / Rest Area
+            // Kapal berhenti berlayar dan tetap transit di pelabuhan perlindungan terdekat sampai cuaca membaik
+            if (journeyState.hasWeatherObstacle) {
+                // Pause animation progress advancement while weather is bad
+                // Begitu cuaca dinormalkan/membaik, timer otomatis memajukan perjalanan kembali
+                updateSimulationStep();
+                return;
+            }
+
             // Realistic simulation base speed: 0.08 per 60ms tick (~75 seconds for full journey at 1x)
             // User can speed up to 2x, 4x, or 8x with the buttons
-            journeyState.progress += (0.08 * journeyState.speedMultiplier * weatherSlowdown);
+            journeyState.progress += (0.08 * journeyState.speedMultiplier);
 
             if (journeyState.progress >= 100) {
                 journeyState.progress = 0; // Loop back
