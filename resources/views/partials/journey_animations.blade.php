@@ -30,12 +30,13 @@
     $serializedShipments = [];
     foreach ($shipmentsList as $sItem) {
         if (!$sItem) continue;
-        $destName = $sItem->destinationLocation->name ?? ($sItem->is_international ? 'Port of Singapore' : 'Pelabuhan Domestik');
-        $destCity = $sItem->destinationLocation->city ?? ($sItem->is_international ? 'Singapore' : 'Surabaya');
-        $destCountry = $sItem->destinationLocation->country ?? ($sItem->is_international ? 'Singapore' : 'Indonesia');
-        $destLat = (float) ($sItem->destinationLocation->latitude ?? 1.2842);
-        $destLng = (float) ($sItem->destinationLocation->longitude ?? 103.8010);
-        $destCode = $sItem->destinationLocation->code ?? 'SGSIN';
+        $origPortName = $sItem->closest_port_name ?? ($sItem->originLocation?->name ?? 'Port of Tanjung Priok (Jakarta, IDTPP)');
+        $destName = $sItem->destinationLocation?->name ?? ($sItem->is_international ? 'Port of Singapore' : 'Pelabuhan Domestik');
+        $destCity = $sItem->destinationLocation?->city ?? ($sItem->is_international ? 'Singapore' : 'Surabaya');
+        $destCountry = $sItem->destinationLocation?->country ?? ($sItem->is_international ? 'Singapore' : 'Indonesia');
+        $destLat = (float) ($sItem->destinationLocation?->latitude ?? 1.2842);
+        $destLng = (float) ($sItem->destinationLocation?->longitude ?? 103.8010);
+        $destCode = $sItem->destinationLocation?->code ?? 'SGSIN';
 
         $hasException = false;
         if ($sItem->relationLoaded('exceptions')) {
@@ -47,15 +48,17 @@
         $serializedShipments[] = [
             'id' => $sItem->id,
             'shipment_number' => $sItem->shipment_number,
-            'sender_city' => $sItem->sender_city ?? 'Jakarta',
-            'sender_name' => $sItem->sender_name ?? 'Customer',
-            'closest_port_name' => $sItem->closest_port_name ?? 'Port of Tanjung Priok (Jakarta, IDTPP)',
+            'sender_city' => $sItem->sender_city ?? ($sItem->originLocation?->city ?? 'Jakarta'),
+            'sender_name' => $sItem->sender_name ?? ($sItem->customer?->name ?? 'Customer'),
+            'closest_port_name' => $origPortName,
             'destination_name' => $destName,
             'destination_city' => $destCity,
             'destination_country' => $destCountry,
             'destination_code' => $destCode,
             'destination_lat' => $destLat,
             'destination_lng' => $destLng,
+            'destination_address' => $sItem->destination_address ?? null,
+            'receiver_name' => $sItem->receiver_name ?? null,
             'vessel_name' => $sItem->vessel_name ?? 'MV Nusantara Global Express',
             'voyage_code' => $sItem->voyage_code ?? 'VOY-2026-ASEAN',
             'is_international' => (bool) $sItem->is_international,
@@ -750,6 +753,11 @@
             destCoord = [shipment.destination_lat, shipment.destination_lng];
         }
 
+        // If specific delivery address exists, format display name with destination port
+        const finalDestLabel = shipment.destination_address 
+            ? `${destName} (Antar: ${shipment.destination_address.substring(0, 32)}...)` 
+            : destName;
+
         // Stage 1: Land Road Points (Customer City -> Local Port Hub)
         // Midpoint land road waypoint between sender city and port hub
         const midLandLat = Number((senderCoord[0] + (hubCoord[0] - senderCoord[0]) * 0.5).toFixed(4));
@@ -883,8 +891,12 @@
         const modeBadge = document.getElementById('badgeShipmentMode');
         const selectorEl = document.getElementById('simulatorShipmentSelector');
 
+        const destFullLabel = selected.destination_address 
+            ? `${selected.destination_city} (${selected.destination_country}) - ${selected.destination_address}`
+            : `${selected.destination_city} (${selected.destination_country})`;
+
         if (resiEl) resiEl.innerText = selected.shipment_number;
-        if (routeEl) routeEl.innerText = `Rute: ${selected.sender_city} → ${selected.closest_port_name} → ${selected.destination_city} (${selected.destination_country})`;
+        if (routeEl) routeEl.innerText = `Rute: ${selected.sender_city} → ${selected.closest_port_name} → ${destFullLabel}`;
         if (modeBadge) modeBadge.innerText = selected.is_international ? 'ASEAN Kargo' : 'Domestik';
         if (selectorEl) selectorEl.value = selected.shipment_number;
 
@@ -893,7 +905,7 @@
         const stripStage2 = document.getElementById('stripStage2Display');
         const stripDist = document.getElementById('stripDistanceDisplay');
         if (stripStage1) stripStage1.innerText = `${selected.sender_city} → ${selected.closest_port_name}`;
-        if (stripStage2) stripStage2.innerText = `${selected.closest_port_name} → ${selected.destination_name}`;
+        if (stripStage2) stripStage2.innerText = `${selected.closest_port_name} → ${selected.destination_name} [${selected.destination_country}]`;
         if (stripDist) stripDist.innerText = `${selected.distance_km.toFixed(1)} KM`;
 
         // Update Zoom View texts
