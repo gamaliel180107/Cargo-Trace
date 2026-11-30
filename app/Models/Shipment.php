@@ -162,4 +162,12 @@ class Shipment extends Model
     {
         return $this->hasMany(Notification::class);
     }
+
+    /**
+     * Check if shipment is in a terminal lifecycle state (DELIVERED or CANCELLED).
+     */
+    public function isTerminal(): bool
+    {
+        return in_array($this->current_status, [self::STATUS_DELIVERED, self::STATUS_CANCELLED], true);
+    }
 }
