@@ -1739,9 +1739,15 @@
                 return;
             }
 
-            // Realistic simulation base speed: 0.08 per 60ms tick (~75 seconds for full journey at 1x)
-            // User can speed up to 2x, 4x, or 8x with the buttons
-            journeyState.progress += (0.08 * journeyState.speedMultiplier);
+            // Kecepatan yang seimbang dan alami:
+            // Pada fase darat: mobil bergerak stabil menelusuri jalan raya
+            // Pada fase laut: kapal berlayar anggun dan tenang (kecepatan gerak di peta disesuaikan agar tidak melesat kencang)
+            const currentIdxFloat = (journeyState.progress / 100) * (totalPoints - 1);
+            const isCurrentlyLand = currentIdxFloat < hubIdx;
+            
+            // Rasio kecepatan: Kapal bergerak dengan ritme tenang dan stabil setara dengan laju mobil
+            const stepDelta = isCurrentlyLand ? 0.08 : 0.025;
+            journeyState.progress += (stepDelta * journeyState.speedMultiplier);
 
             // Jika seluruh rute perjalanan sudah selesai 100%, berhenti total
             if (journeyState.progress >= 100) {
