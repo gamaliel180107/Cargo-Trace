@@ -58,10 +58,30 @@ return [
             'prefix_indexes' => true,
             'strict' => false,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA', file_exists('/etc/pki/tls/certs/ca-bundle.crt') ? '/etc/pki/tls/certs/ca-bundle.crt' : null),
-                PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => false,
-            ]) : [],
+            'options' => extension_loaded('pdo_mysql') ? (function () {
+                $caCandidates = array_filter([
+                    env('MYSQL_ATTR_SSL_CA'),
+                    '/etc/pki/tls/certs/ca-bundle.crt',
+                    '/etc/ssl/certs/ca-certificates.crt',
+                    '/etc/ssl/cert.pem',
+                    '/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem',
+                    DIRECTORY_SEPARATOR === '/' ? (openssl_get_cert_locations()['default_cert_file'] ?? null) : null,
+                ]);
+
+                $sslCa = null;
+                foreach ($caCandidates as $path) {
+                    if (is_string($path) && $path !== '' && @file_exists($path)) {
+                        $sslCa = $path;
+                        break;
+                    }
+                }
+
+                // Keep `false` values intact (plain array_filter drops `false`, stripping SSL_VERIFY_SERVER_CERT).
+                return array_filter([
+                    PDO::MYSQL_ATTR_SSL_CA => $sslCa,
+                    PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => ($sslCa !== null || env('DB_HOST', '127.0.0.1') !== '127.0.0.1') ? false : null,
+                ], static fn ($value) => $value !== null);
+            })() : [],
         ],
 
         'pgsql' => [
