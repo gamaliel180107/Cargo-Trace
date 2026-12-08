@@ -1,158 +1,245 @@
-================================================================================
-                   MANUAL INSTALASI PROYEK WEB CARGOTRACE
-       Global & ASEAN Shipment Visibility & Tracking Platform (Laravel)
-================================================================================
+MANUAL INSTALASI CARGOTRACE
+CargoTrace - Global & ASEAN Shipment Visibility Platform
+Gamaliel Toto Sinulingga | NIM 250180113
 
-Repositori GitHub : https://github.com/gamaliel180107/Cargo-Trace.git
-Framework Backend : Laravel ^9.19 (PHP ^8.0.2, disarankan PHP 8.0 - 8.3)
-Frontend          : Blade + Tailwind CSS (CDN), FontAwesome 6, Chart.js, Leaflet.js
-Database          : MySQL 8.0+ / MariaDB (XAMPP) atau TiDB Cloud (Production)
+Panduan ini menjalankan proyek CargoTrace dengan Laravel 9 (^9.19) dan
+koneksi MySQL di komputer lokal (Windows / XAMPP). Perintah di bawah
+menggunakan PowerShell pada Windows.
 
---------------------------------------------------------------------------------
-1. PERSIAPAN SOFTWARE (PRASYARAT)
---------------------------------------------------------------------------------
-Sebelum menginstal kodingan proyek ini di komputer/laptop baru, pastikan
-software berikut sudah terpasang:
+1. SIAPKAN KODE PROYEK
 
-1. XAMPP (atau PHP 8.0.2+ & MySQL/MariaDB)
-   - Pastikan ekstensi PHP aktif: pdo_mysql, curl, mbstring, openssl, fileinfo, sqlite3.
-2. Composer (versi 2.x) -> https://getcomposer.org/
-3. Git (opsional, untuk clone dari GitHub) -> https://git-scm.com/
-4. Browser modern (Google Chrome / Microsoft Edge) & koneksi internet
-   (karena Tailwind CSS CDN, Leaflet map, dan Open-Meteo cuaca menggunakan internet).
+   Jika folder proyek sudah tersedia di komputer kamu, buka PowerShell
+   lalu masuk ke folder proyek:
 
-Catatan: Tidak perlu menjalankan `npm run build` karena frontend menggunakan
-Tailwind CSS CDN & script CDN langsung pada layout Blade (package.json hanya
-berisi template Vite bawaan dengan script build kosong).
+   Set-Location -LiteralPath 'C:\Users\Gamal\Documents\Tugas\CARGO WEB TOTO'
 
---------------------------------------------------------------------------------
-2. LANGKAH INSTALASI DI KOMPUTER LOKAL (WINDOWS / XAMPP)
---------------------------------------------------------------------------------
+   Pastikan folder tersebut berisi artisan, composer.json, composer.lock,
+   .env.example, serta folder app, database, public, resources, dan routes.
 
-LANGKAH 1 : Ambil Source Code Project
-  - Jika menggunakan Git:
-      git clone https://github.com/gamaliel180107/Cargo-Trace.git cargotrace
-      cd cargotrace
-  - Jika menggunakan file ZIP/folder:
-      Ekstrak folder proyek, lalu buka terminal (CMD / PowerShell) di dalam
-      folder proyek tersebut.
+   Jika memasang pada komputer lain melalui GitHub, jalankan:
 
-LANGKAH 2 : Install Library PHP (Vendor)
-  Jalankan perintah berikut di terminal (dalam folder proyek):
-      composer install
-  (Jika menggunakan PHP dari XAMPP secara langsung:
-      C:\xampp\php\php.exe C:\ProgramData\ComposerSetup\bin\composer.phar install
-   atau cukup `composer install` jika PHP & Composer sudah masuk PATH Windows).
+   git clone https://github.com/gamaliel180107/Cargo-Trace.git cargotrace
+   Set-Location cargotrace
 
-LANGKAH 3 : Buat File Konfigurasi (.env) & Generate App Key
-  Salin file `.env.example` menjadi `.env`:
-      copy .env.example .env         (di CMD Windows)
-      cp .env.example .env           (di PowerShell / Git Bash / Linux)
+2. SIAPKAN PHP, COMPOSER, DAN MYSQL
 
-  Lalu buat kunci enkripsi aplikasi Laravel:
-      php artisan key:generate
+   2.1 Siapkan PHP 8.0.2+ (disarankan PHP 8.0 - 8.3), Composer 2, dan
+       server MySQL. Aktifkan ekstensi PHP yang diperlukan Laravel,
+       termasuk pdo_mysql, curl, mbstring, openssl, fileinfo, dan sqlite3.
 
-LANGKAH 4 : Nyalakan MySQL & Buat Database
-  1. Buka XAMPP Control Panel -> Klik "Start" pada modul MySQL (port 3306).
-  2. Buka phpMyAdmin (http://localhost/phpmyadmin) atau terminal MySQL.
-  3. Buat database baru dengan nama:
-      cargotrace_db
-     (atau `cargotrace`, sesuaikan dengan isi file `.env`).
+       Periksa dari PowerShell:
 
-LANGKAH 5 : Atur Koneksi Database di File `.env`
-  Buka file `.env` dengan Notepad atau VS Code, lalu ubah bagian database:
-      APP_URL=http://127.0.0.1:8000
+       php -v
+       composer --version
+       php -m | Select-String 'pdo_mysql|curl|mbstring|openssl|fileinfo|sqlite3'
 
-      DB_CONNECTION=mysql
-      DB_HOST=127.0.0.1
-      DB_PORT=3306
-      DB_DATABASE=cargotrace_db
-      DB_USERNAME=root
-      DB_PASSWORD=
+       Jika PHP XAMPP berada di C:\xampp\php dan perintah php belum
+       dikenali, tambahkan foldernya untuk sesi PowerShell saat ini:
 
-  (Kosongkan DB_PASSWORD jika menggunakan XAMPP default tanpa password).
+       $env:Path = 'C:\xampp\php;' + $env:Path
 
-LANGKAH 6 : Jalankan Migrasi Tabel & Data Awal (Seeder)
-  Jalankan perintah berikut untuk membuat seluruh tabel database beserta akun
-  demo, daftar pelabuhan, maskapai/ekspedisi, dan contoh pengiriman:
-      php artisan migrate:fresh --seed
+       Ulangi pemeriksaan php -v.
 
-  Seeder yang otomatis dijalankan (lihat database/seeders/DatabaseSeeder.php):
-  - UserSeeder     : Akun Admin, Operator, dan Customer
-  - CarrierSeeder  : Daftar perusahaan pelayaran / ekspedisi
-  - LocationSeeder : Pelabuhan Indonesia, ASEAN, dan hub Eropa
-  - ShipmentSeeder : Data contoh pengiriman & riwayat tracking
+   2.2 Jalankan layanan database sebelum melanjutkan.
+       Jika memakai XAMPP, klik Start pada modul MySQL (port 3306).
+       Apache diperlukan bila membuka phpMyAdmin bawaan XAMPP melalui
+       http://localhost/phpmyadmin.
 
-LANGKAH 7 : Bersihkan Cache & Jalankan Server Lokal
-      php artisan config:clear
-      php artisan view:clear
-      php artisan serve --port=8000
+       Pada XAMPP, modul berlabel MySQL umumnya menggunakan mesin MariaDB.
+       Laravel tetap memakai driver mysql pada konfigurasi .env.
 
-  Atau di Windows XAMPP, Anda bisa langsung klik 2x file:
-      start_cargotrace.bat
-  (File ini otomatis menyalakan MySQL XAMPP, menjalankan migrasi, membuka
-  browser, dan menjalankan server di http://localhost:8000).
+   2.3 Buat database kosong melalui phpMyAdmin, MySQL Workbench,
+       atau konsol MySQL. Jalankan query SQL berikut:
 
-LANGKAH 8 : Buka Website di Browser
-  Akses alamat:
-      http://127.0.0.1:8000
-  atau:
-      http://localhost:8000
+       CREATE DATABASE cargotrace_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
---------------------------------------------------------------------------------
-3. AKUN DEMO UNTUK LOGIN
---------------------------------------------------------------------------------
-Semua akun demo menggunakan password yang sama: password123
+       Jika database cargotrace_db sudah ada dan berisi data proyek,
+       langsung gunakan database tersebut.
 
-  Role              Email                       Password
-  -------------------------------------------------------------------------
-  Administrator     admin@cargotrace.com        password123
-  Operator 1        operator1@cargotrace.com    password123
-  Operator 2        operator2@cargotrace.com    password123
-  Customer 1        customer1@cargotrace.com    password123
-  Customer 2        customer2@cargotrace.com    password123
-  Customer 3        customer3@cargotrace.com    password123
+3. INSTALASI DAN KONFIGURASI APLIKASI
 
---------------------------------------------------------------------------------
-4. MENJALANKAN PENGUJIAN OTOMATIS (AUTOMATED TESTS)
---------------------------------------------------------------------------------
-Untuk memastikan semua fitur (login, otorisasi, kalkulasi ETA/delay,
-tracking, dan pembayaran multi-fase) berjalan normal:
+   3.1 Dari folder proyek, pasang dependensi PHP sesuai composer.lock:
 
-      php artisan test
-  (Atau dengan path XAMPP: C:\xampp\php\php.exe artisan test)
+       composer install
+       composer check-platform-reqs
 
---------------------------------------------------------------------------------
-5. CATATAN DEPLOY / HOSTING ONLINE (VERCEL + DATABASE CLOUD)
---------------------------------------------------------------------------------
-Proyek ini sudah dilengkapi konfigurasi Vercel pada file `vercel.json` dan
-entry point `api/index.php`:
-  1. Hubungkan repositori GitHub ke project di Vercel (auto-deploy branch main).
-  2. Di Vercel -> Settings -> Environment Variables, isi minimal:
-     - APP_KEY         (ambil dari .env lokal, contoh: base64:...)
-     - DB_CONNECTION   = mysql
-     - DB_HOST         = <host database TiDB Cloud / MySQL cloud>
-     - DB_PORT         = 4000 (untuk TiDB Cloud) atau 3306
-     - DB_DATABASE     = <nama database cloud>
-     - DB_USERNAME     = <username database cloud>
-     - DB_PASSWORD     = <password database cloud>
-  3. Pastikan cluster database cloud aktif dan mengizinkan koneksi jaringan.
-  4. Jalankan migrasi & seeder ke database cloud sekali dari terminal lokal
-     (dengan sementara mengarahkan .env ke host cloud atau via CLI database).
+       Catatan: Tidak perlu menjalankan npm install / npm run build karena
+       antarmuka mengambil Tailwind CSS, FontAwesome, Chart.js, dan Leaflet.js
+       langsung melalui CDN.
 
---------------------------------------------------------------------------------
-6. TROUBLESHOOTING UMUM
---------------------------------------------------------------------------------
-- Error "No application encryption key has been specified":
-  -> Jalankan `php artisan key:generate`.
+   3.2 Siapkan file .env pada instalasi baru:
 
-- Error "SQLSTATE[HY000] [1049] Unknown database":
-  -> Pastikan database `cargotrace_db` sudah dibuat di phpMyAdmin/MySQL dan
-     namanya sama persis dengan `DB_DATABASE` di `.env`.
+       if (-not (Test-Path -LiteralPath '.env')) { Copy-Item -LiteralPath '.env.example' -Destination '.env' }
 
-- Error "SQLSTATE[HY000] [2002] Connection refused" (di lokal):
-  -> Pastikan MySQL di XAMPP Control Panel sudah berstatus "Running".
+       Buka file .env lalu sesuaikan nilai berikut:
 
-- Perubahan tampilan tidak muncul di browser:
-  -> Jalankan `php artisan view:clear` lalu hard-refresh browser (Ctrl + F5).
-================================================================================
+       APP_NAME=CargoTrace
+       APP_ENV=local
+       APP_DEBUG=true
+       APP_URL=http://127.0.0.1:8000
+
+       DB_CONNECTION=mysql
+       DB_HOST=127.0.0.1
+       DB_PORT=3306
+       DB_DATABASE=cargotrace_db
+       DB_USERNAME=root
+       DB_PASSWORD=
+
+       CACHE_DRIVER=file
+       QUEUE_CONNECTION=sync
+       SESSION_DRIVER=file
+       SESSION_LIFETIME=120
+
+       OPEN_METEO_BASE_URL=https://api.open-meteo.com/v1
+       NOMINATIM_BASE_URL=https://nominatim.openstreetmap.org
+
+       DB_USERNAME dan DB_PASSWORD mengikuti akun MySQL di komputer kamu.
+       Contoh root dengan kata sandi kosong berlaku untuk instalasi XAMPP
+       default. Jika kata sandi memakai spasi, apit dengan tanda kutip.
+
+   3.3 Bersihkan cache konfigurasi dan view:
+
+       php artisan config:clear
+       php artisan view:clear
+
+       Jika APP_KEY pada instalasi baru masih kosong, jalankan sekali:
+
+       php artisan key:generate
+
+       Pertahankan APP_KEY yang sudah terisi pada instalasi yang berjalan.
+
+   3.4 Buat tabel database dan isi data awal (Seeder):
+
+       Untuk instalasi awal yang masih kosong (membuat tabel sekaligus
+       mengisi 6 akun demo, carrier, lokasi pelabuhan, dan 10 data
+       pengiriman beserta riwayat tracking & exception):
+
+       php artisan migrate:fresh --seed
+
+       Atau jalankan secara bertahap:
+
+       php artisan migrate
+       php artisan db:seed
+
+       Periksa status migrasi:
+
+       php artisan migrate:status
+
+       Catatan: Menjalankan `migrate:fresh --seed` akan menghapus dan
+       membuat ulang seluruh tabel, jadi gunakan `php artisan migrate`
+       saja apabila tidak ingin menimpa data yang sudah ada.
+
+   3.5 Jalankan aplikasi:
+
+       php artisan serve --host=127.0.0.1 --port=8000
+
+       Buka http://127.0.0.1:8000 di browser.
+       Biarkan terminal server tetap berjalan. Tekan Ctrl+C untuk berhenti.
+
+       Alternatif cepat di Windows XAMPP: klik 2x file `start_cargotrace.bat`
+       di folder utama proyek untuk menyalakan MySQL, menjalankan migrasi,
+       dan membuka http://localhost:8000 secara otomatis.
+
+4. LOGIN DAN CEK INSTALASI
+
+   Halaman login utama:
+   http://127.0.0.1:8000/login
+
+   (Pada halaman login tersedia tombol Quick Demo Credentials untuk mengisi
+   email dan kata sandi akun demo secara otomatis).
+
+   Seluruh akun demonstrasi berikut memakai kata sandi:
+
+   password123
+
+   Peran                       Email
+   -----------------------------------------------------------
+   Administrator               admin@cargotrace.com
+   Operator 1 (SE-Asia)        operator1@cargotrace.com
+   Operator 2 (EU Hub & Air)   operator2@cargotrace.com
+   Customer 1                  customer1@cargotrace.com
+   Customer 2                  customer2@cargotrace.com
+   Customer 3                  customer3@cargotrace.com
+
+   Langkah uji coba fitur setelah instalasi:
+
+   4.1 Masuk sebagai Customer (customer1@cargotrace.com):
+       - Buka Dashboard (/dashboard) dan Daftar Pengiriman (/shipments).
+       - Coba menu Antar Barang / Jemput Paket (/pickup/create) untuk
+         menghitung jarak penjemputan (Rp 1.500/km ke pelabuhan terdekat),
+         lalu uji pembayaran Fase 1 dan Fase 2 (/pickup/{id}/payment),
+         serta tombol Batal Pengiriman jika diperlukan.
+
+   4.2 Masuk sebagai Operator (operator1@cargotrace.com):
+       - Buka Antrean Jemput Armada (/operator/queue) untuk mengirim mobil
+         kurir penjemputan, konfirmasi tiba di hub/pelabuhan, dan arahkan
+         kapal kargo pengangkut.
+       - Periksa Simulator Jalur Pengiriman (mobil darat & kapal samudra)
+         serta simulasi pengaruh cuaca terhadap kecepatan armada.
+
+   4.3 Masuk sebagai Administrator (admin@cargotrace.com):
+       - Buka Dashboard (/dashboard) untuk melihat grafik distribusi status
+         dan volume carrier (Chart.js).
+       - Buka Buku Kas & Laporan Keuangan (/admin/finance) dan Audit Logs
+         (/audit-logs).
+
+   4.4 Uji Lacak Pengiriman (/tracking):
+       Setelah login, buka:
+       http://127.0.0.1:8000/tracking?number=CT-SEAEU-2026-0001
+
+       Periksa peta interaktif Leaflet.js, simulasi kendaraan & kapal,
+       telemetri cuaca real-time Open-Meteo, serta timeline riwayat status.
+       (Koneksi internet diperlukan untuk Tailwind CDN, tile peta, geocoding
+       Nominatim, dan data cuaca Open-Meteo).
+
+   4.5 Menjalankan Pengujian Otomatis (Automated Tests):
+       Untuk memverifikasi seluruh fitur berjalan normal (43 test cases):
+
+       php artisan test
+
+5. CATATAN DEPLOY ONLINE (VERCEL + DATABASE CLOUD)
+
+   Proyek ini sudah dilengkapi konfigurasi deployment Vercel pada file
+   `vercel.json`, `api/index.php`, serta dukungan SSL MySQL/TiDB di
+   `config/database.php`:
+   - Repository GitHub (`main`) terhubung ke Vercel untuk auto-deploy.
+   - Pastikan Environment Variables di Vercel (`APP_KEY`, `DB_CONNECTION`,
+     `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`)
+     sesuai dengan cluster database cloud yang aktif.
+
+6. JIKA ADA KENDALA (TROUBLESHOOTING)
+
+   - Perintah php atau composer tidak dikenali:
+     Tambahkan C:\xampp\php ke PATH atau jalankan langsung dengan:
+     C:\xampp\php\php.exe artisan serve
+
+   - Vendor/autoload.php tidak ditemukan:
+     Jalankan `composer install` di dalam folder proyek yang memuat
+     `composer.json`.
+
+   - MissingAppKeyException / "No application encryption key":
+     Jalankan `php artisan key:generate` lalu `php artisan config:clear`.
+
+   - SQLSTATE[HY000] [1049] Unknown database 'cargotrace_db':
+     Pastikan database `cargotrace_db` sudah dibuat di phpMyAdmin/MySQL dan
+     namanya sama dengan nilai `DB_DATABASE` pada file `.env`.
+
+   - SQLSTATE[HY000] [2002] Connection refused / gagal konek MySQL lokal:
+     Pastikan modul MySQL di XAMPP Control Panel berstatus Running (port 3306).
+
+   - Port 8000 sudah dipakai aplikasi lain:
+     Jalankan `php artisan serve --host=127.0.0.1 --port=8001` lalu ubah
+     `APP_URL=http://127.0.0.1:8001` di `.env` dan jalankan `php artisan config:clear`.
+
+   - Perubahan tampilan belum muncul di browser:
+     Jalankan `php artisan view:clear` lalu muat ulang browser (Ctrl + F5).
+
+   - Melihat rincian error aplikasi:
+     Baca log di `storage/logs/laravel.log`:
+     Get-Content -LiteralPath 'storage/logs/laravel.log' -Tail 80
+
+Repositori proyek:
+https://github.com/gamaliel180107/Cargo-Trace
+
+Panduan disusun berdasarkan composer.json, .env.example, routes/web.php,
+DatabaseSeeder, konfigurasi aplikasi, dan tampilan proyek CargoTrace.
